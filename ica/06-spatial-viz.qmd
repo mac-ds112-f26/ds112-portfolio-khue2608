@@ -15,8 +15,6 @@ This dataset must include either:
 -   location coordinates for your points of interest (for point maps); or
 -   variable outcomes for your regions of interest (for choropleth maps)
 
-
-
 **Piece 2: A background map**
 
 We need latitude and longitude coordinates to specify the boundaries for your regions of interest (eg: countries, states).
@@ -59,19 +57,11 @@ Earlier this semester, I asked for the latitude and longitude of one of your fav
 I rounded these to the nearest whole number, so that they're near to but not exactly at those places.
 Let's load [the data](../data/our_fave_places.csv) and map it!
 
-
 ```{r}
-#| eval: false
-
-fave_places <- read.csv("https://hash-mac.github.io/ds112site-f26/data/our_fave_places.csv")
-
-# Check it out
-head(fave_places)
+library(tidyverse)
 ```
 
 ```{r}
-#| echo: false
-
 fave_places <- read.csv("https://hash-mac.github.io/ds112site-f26/data/our_fave_places.csv")
 
 # Check it out
@@ -119,6 +109,8 @@ leaflet(data = fave_places) |>
 Zoom in on one location.
 Keep zooming -- what level of detail can you get into?
 How does that detail depend upon where you try to zoom in (thus what are the limitations of this tool)?
+
+**Answer:** In cities you can zoom all the way in to individual streets and buildings, with names on everything. In rural or remote places (oceans, deserts, parts of Africa or Asia), the map runs out of detail a lot sooner and you just see blank areas or a few roads. So the tool is only as good as the underlying OpenStreetMap data, which is much more detailed in some parts of the world than others. Also, since the coordinates were rounded to whole numbers, zooming in on a point doesn't show the actual place anyway.
 
 ### ✏️ Customize Details
 
@@ -175,16 +167,21 @@ Let's focus on only those in Minnesota for now:
 
 ```{r}
 # Don't worry about the syntax
-starbucks_mn <- starbucks %>% 
-  dplyr::filter(
-    dplyr::pick(8) == "US",  # 8th column is Country
-    dplyr::pick(7) == "MN"   # 7th column is State/Province
-  )
-
+starbucks_mn <- starbucks |>   
+  filter(Country == "US", State.Province == "MN")
 ```
 
 Create a leaflet map of the Starbucks locations in Minnesota.
 Keep it simple -- go back to ✏️ Map Points with Leaflet for an example.
+
+```{r}
+# Our variables are called Longitude/Latitude (capitalized), so we have to name them
+leaflet(data = starbucks_mn) |>
+  addTiles() |>
+  addMarkers(lng = ~Longitude, lat = ~Latitude)
+```
+
+Most of the Minnesota Starbucks are in the Twin Cities metro, with a few scattered in places like Rochester, St. Cloud, Duluth, and Mankato.
 
 ## Static Points
 
@@ -208,11 +205,11 @@ It's pretty cool that the plots we already know can provide some spatial context
 But what *don't* you like about this plot?
 
 ```{r}
-library(ggplot2)
 ggplot(starbucks, aes(x = Longitude, y = Latitude)) +
   geom_point(alpha = 0.2, size = 0.2)
-
 ```
+
+**Answer:** Latitude goes on the y-axis (north-south) and longitude on the x-axis (east-west). You can kind of see the shape of the US and other places, but there are no country borders or background, so it's hard to tell exactly where anything is, and places with no Starbucks just look empty.
 
 ### ✏️ Add Country Background
 
@@ -236,8 +233,10 @@ Run the chunks below to build up a new map.
 
 ```{r}
 # What does this code produce?
+# -> A world map with country borders (no data yet)
 # What geom are we using for the point map?
-ggplot(world_boundaries) + 
+# -> geom_sf(), for "simple features" (map shapes)
+ggplot(world_boundaries) +
   geom_sf()
 ```
 
@@ -248,6 +247,8 @@ library(mosaic)
 # Add a point for each Starbucks
 # NOTE: The Starbucks info is in our starbucks data, not world_boundaries
 # How does this change how we use geom_point?!
+# -> We have to give geom_point() its own data = starbucks and its own aes(),
+#    since the main ggplot() data is the boundaries, not the Starbucks
 ggplot(world_boundaries) + 
   geom_sf() + 
   geom_point(
@@ -261,6 +262,8 @@ ggplot(world_boundaries) +
 ### ✏️ Summarize Starbucks Map
 
 Summarize what you learned about Starbucks from this map.
+
+**Answer:** Starbucks are super concentrated in the US (especially the coasts), plus Western Europe and East Asia (Japan, China, South Korea). There are a few in the Middle East, Mexico, and parts of South America, and almost none in Africa or large parts of South America and Central Asia. Basically they're in wealthier, more urban places.
 
 ### ✏️ Zoom into Countries
 
@@ -282,8 +285,7 @@ starbucks_cma <- starbucks |>
   filter(Country %in% c('CA', 'MX', 'US'))
 ```
 
-2.  A background map ofYes
-state- and national-level boundaries in Canada, Mexico, and the US. This requires `ne_states()` in the `rnaturalearth` package where the countries are labeled 'canada', 'mexico', 'united states of america'.
+2.  A background map of state- and national-level boundaries in Canada, Mexico, and the US. This requires `ne_states()` in the `rnaturalearth` package where the countries are labeled 'canada', 'mexico', 'united states of america'.
 
 ```{r}
 cma_boundaries <- ne_states(
@@ -349,17 +351,19 @@ Adjust the code below to make the plot!
 Remove the `#` to run it.
 
 ```{r}
-ggplot(midwest_boundaries) + 
-  geom_sf() + 
+ggplot(midwest_boundaries) +
+  geom_sf() +
   geom_point(
     data = starbucks_midwest,
     aes(x = Longitude, y = Latitude),
     alpha = 0.7,
-    size = 0.2, 
-    color = "darkgreen"
-  ) + 
+    size = 0.2,
+    color = 'darkgreen'
+  ) +
   theme_map()
 ```
+
+Almost all of the Starbucks in these four states are in the Twin Cities and Milwaukee/Madison areas. Lots of counties in the Dakotas have none at all.
 
 ### ✏️ Build Contour Maps
 
@@ -385,7 +389,10 @@ Now check out the contour map.
 
 ```{r}
 # What changed in the plot?
+# -> Instead of individual dots, there are contour lines (like a topographic map)
+#    showing where Starbucks are most dense -- the tight rings are around big cities
 # What changed in our code?!
+# -> geom_point() was swapped for geom_density_2d(), and alpha was removed
 ggplot(cma_boundaries) + 
   geom_sf() + 
   geom_density_2d(
@@ -514,6 +521,8 @@ Do you notice any relationship between Starbucks and elections?
 Or are we just doing things at this point?
 ;)
 
+**Answer:** Starbucks are clustered in cities, and cities tend to vote more Democratic, so there are a lot of points in places like California, the Northeast, and around big cities in red states too. But this is really about population, not politics -- the map doesn't tell us anything causal about Starbucks and voting.
+
 ```{r}
 # Get only the starbucks data from the US
 starbucks_us <- starbucks |> 
@@ -545,6 +554,8 @@ ggplot(elections_by_state, aes(map_id = state_name, fill = repub_20_categories))
 
 We used `geom_sf()` for point maps.
 What `geom` do we use for choropleth maps?
+
+**Answer:** `geom_map()`
 
 ### ✏️ Map Counties with Choropleth
 
@@ -605,13 +616,14 @@ Construct a county-level map of `median_rent`.
 ```{r}
 ggplot(elections_by_counties, aes(map_id = county_fips, fill = median_rent)) +
   geom_map(map = county_map) +
+  scale_fill_viridis_c(name = "Median rent ($)") +
   expand_limits(x = county_map$long, y = county_map$lat) +
   theme_map() +
   theme(legend.position = "right") +
-  coord_equal() +
-  scale_fill_viridis_c(name = "Median Rent")
-
+  coord_equal()
 ```
+
+Rent is highest around big metro areas and on the coasts (California, the Northeast corridor, around DC, Seattle, Denver) and lowest in the rural South and Great Plains.
 
 
 ### ✏️ Map Median Age
@@ -621,12 +633,14 @@ Construct a county-level map of `median_age`.
 ```{r}
 ggplot(elections_by_counties, aes(map_id = county_fips, fill = median_age)) +
   geom_map(map = county_map) +
+  scale_fill_viridis_c(name = "Median age") +
   expand_limits(x = county_map$long, y = county_map$lat) +
   theme_map() +
   theme(legend.position = "right") +
-  coord_equal() +
-  scale_fill_viridis_c(name = "Median Age")
+  coord_equal()
 ```
+
+Older counties show up in places like northern Michigan/Wisconsin, Maine, rural Appalachia, and Florida retirement areas. Younger counties are in Utah, parts of Texas, the Dakotas' reservation counties, and around college towns and cities.
 
 ### ✏️ Build Choropleth with Leaflet
 

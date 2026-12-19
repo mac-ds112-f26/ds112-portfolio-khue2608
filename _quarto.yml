@@ -77,6 +77,18 @@ book:
       chapters:
       - ica/quarto-demo.qmd
       - ica/ica-sample1.qmd
+      - ica/03-univariate-viz.qmd
+      - ica/04-bivariate-viz-exercises.qmd
+      - ica/05-multivariate-viz.qmd
+      - ica/06-spatial-viz.qmd
+      - ica/07-effective-viz.qmd
+      - ica/08-wrangling-verbs.qmd
+      - ica/09-dates.qmd
+      - ica/10-reshaping-data.qmd
+      - ica/11-joining-data.qmd
+      - ica/12-factors.qmd
+      - ica/13-strings.qmd
+      - ica/15-data-import.qmd
 
 
 

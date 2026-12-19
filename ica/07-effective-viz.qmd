@@ -34,7 +34,7 @@ Replace A, B, C, and D in the code below to:
 ```{r}
 ggplot(weather, aes(y = temp3pm, x = temp9am, color = location)) + 
   geom_point() + 
-  labs(x = "A", y = "B", title = "C", color = "D")  
+  labs(x = "9am temperature (Celsius)", y = "3pm temperature (Celsius)", title = "Morning vs afternoon temps in 3 Australian towns", color = "Location")
 ```
 
 ### ✏️ Add Figure Caption
@@ -45,26 +45,22 @@ When we're including our plot in an article, paper, book, or other similar outle
 -   Include your x-axis, y-axis, and legend labels from ✏️ Add Labels.
 -   Render your Rmd and check out how the figure caption appears.
 ```{{r}}
-#| fig-cap: "???"
+#| fig-cap: "Daily 3pm vs 9am temperatures (Celsius) in Hobart, Uluru, and Wollongong, Australia."
 
-ggplot(weather, aes(y = temp3pm, x = temp9am, color = location)) + 
-  geom_point() + 
-  labs(x = "???", y = "???", color = "???")  
+ggplot(weather, aes(y = temp3pm, x = temp9am, color = location)) +
+  geom_point() +
+  labs(x = "9am temperature (Celsius)", y = "3pm temperature (Celsius)", color = "Location")
 ```
 
 ```{r}
 #| echo: false
-#| fig-cap: "???"
+#| fig-cap: "Daily 3pm vs 9am temperatures (Celsius) in Hobart, Uluru, and Wollongong, Australia."
 
-ggplot(weather, aes(y = temp3pm, x = temp9am, color = location)) + 
-  geom_point() + 
-  labs(x = "???", y = "???", color = "???")  
+ggplot(weather, aes(y = temp3pm, x = temp9am, color = location)) +
+  geom_point() +
+  labs(x = "9am temperature (Celsius)", y = "3pm temperature (Celsius)", color = "Location")
 ```
 
-\
-\
-\
-\
 
 ## Accessibility
 
@@ -91,27 +87,22 @@ Add appropriate alt text at the top of the chunk, in `fig-alt`. Then render your
 
 ```{{r}}
 #| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."
-#| fig-alt: "???"
+#| fig-alt: "Density plots of daily 3pm temperatures in Hobart, Uluru, and Wollongong, Australia. Uluru is the hottest with the widest range of temperatures, Hobart is the coldest, and Wollongong is in between with the narrowest range. Data: https://mac-stat.github.io/data/weather_3_locations.csv"
 
-ggplot(weather, aes(x = temp3pm, fill = location)) + 
-  geom_density(alpha = 0.5) + 
-  labs(x = "3pm temperature (Celsius)")  
+ggplot(weather, aes(x = temp3pm, fill = location)) +
+  geom_density(alpha = 0.5) +
+  labs(x = "3pm temperature (Celsius)")
 ```
 
 ```{r}
 #| echo: false
 #| fig-cap: "Density plots of 3pm temperatures in 3 Australian locations."
-#| fig-alt: "???"
+#| fig-alt: "Density plots of daily 3pm temperatures in Hobart, Uluru, and Wollongong, Australia. Uluru is the hottest with the widest range of temperatures, Hobart is the coldest, and Wollongong is in between with the narrowest range. Data: https://mac-stat.github.io/data/weather_3_locations.csv"
 
 ggplot(weather, aes(x = temp3pm, fill = location)) + 
   geom_density(alpha = 0.5) + 
   labs(x = "3pm temperature (Celsius)")  
 ```
-
-\
-\
-\
-\
 
 ### ✏️ Check Color Accessibility
 
@@ -123,6 +114,8 @@ Color is another important accessibility consideration. Let's check out the colo
 -   Above the image of crayons (I think it's crayons?), click "Choose file" and choose the plot file you just saved.
 -   Click the various simulator buttons (eg: Red-Weak/Protanomaly) to check out how the colors in this plot might appear to others.
 -   Summarize what you learn. What impact might our color choices have on one's ability to interpret the viz?
+
+**Answer:** With the default ggplot colors (red, green, blue), the red and green curves look almost the same under the red-weak and green-weak (protanomaly / deuteranomaly) simulations, and with full color blindness (monochromacy) all three are just similar grays. Since the plot relies only on color to tell the locations apart, someone with color blindness might not be able to tell which curve is which town. We should use color-blind friendly palettes, or add another cue like labels or facets.
 
 ### ✏️ Try Color-Blind Palettes
 
@@ -139,16 +132,14 @@ ggplot(weather, aes(x = temp3pm, fill = location)) +
 # In the color scale line:
 # Change "fill" to "color" since we use color in the aes()
 # Change "d" (discrete) to "c" (continuous) since maxtemp is on a continuous scale
-ggplot(weather, aes(y = temp3pm, x = temp9am, color = maxtemp)) + 
-  geom_point(alpha = 0.5) + 
-  labs(x = "3pm temperature (Celsius)") + 
+ggplot(weather, aes(y = temp3pm, x = temp9am, color = maxtemp)) +
+  geom_point(alpha = 0.5) +
+  labs(x = "9am temperature (Celsius)", y = "3pm temperature (Celsius)", color = "Max temp (Celsius)") +
   scale_color_viridis_c()
 ```
 
-\
-\
-\
-\
+(I fixed the x-axis label here -- the original said "3pm" but the x variable is `temp9am`.)
+
 
 ## Ethics
 
@@ -160,6 +151,8 @@ At a minimum, our data viz should not mislead. Reconsider the climate change exa
 
 ![](https://mac-stat.github.io/images/112/bad_viz/bad_viz_climate_change.png)
 
+**Answer:** The y-axis is stretched over a huge range (way beyond the temperatures that actually happen), so the warming trend gets squished into what looks like a flat line. It makes climate change look like nothing is happening. A plot like this could convince people that warming isn't real or isn't a big deal, which could reduce public support for climate policy. Even if the numbers are technically correct, the scale choice is misleading on purpose.
+
 ### ✏️ Discuss Viz Approaches
 
 Again, data viz ethical considerations go beyond whether or not a plot is misleading. As described in the warm-up, we need to consider: visibility, privacy, power, emotion & embodiment, pluralism, & context. Depending upon the audience and goals of a data viz, addressing these points might require more nuance. Mainly, the viz tools we've learned are a great base or foundation, but aren't the only approaches to data viz. 
@@ -168,9 +161,6 @@ Pick one or more of the following examples of data viz to discuss with your grou
 
 -   emphasize one or more of: visibility, privacy, power, emotion, embodiment, pluralism, and/or context?
 -   improve upon what we might be able to convey with a simpler bar chart, scatterplot, etc?
-
-\
-\
 
 Example: **W.E.B. Du Bois (1868–1963)**
 
@@ -181,45 +171,30 @@ Du Bois ("Doo Boys") was a "sociologist, socialist, historian, civil rights acti
 -   A [complete set of the data visualizations provided by Anthony Starks](https://speakerdeck.com/ajstarks/du-bois-visualizations-originals) (@ajstarks).
 -   An [article by Allen Hillery](https://dataliteracy.com/web-du-bois-story-of-resilience/) (@AlDatavizguy).
 
-\
-\
-
 Example: **One person's experience with long COVID**
 
 [NYT article](https://www.nytimes.com/interactive/2023/12/14/opinion/my-life-with-long-covid.html?unlocked_article_code=1.F00.Sz4i.NRF1fZrnwEIh&smid=url-share)
-
-\
-\
 
 Example: **Decolonizing data viz**
 
 [blog post](https://stephanieevergreen.com/decolonizing-data-viz/)
 
-\
-\
-
 Example: **Visualizing climate change through art**
 
 [Futures North with Prof John Kim & Mac students](https://www.variableprojects.com/#/phase-change/) (by Prof Kim, Mac research students)
-
-\
-\
 
 Example: **Personal data collection**
 
 [Dear Data](https://www.dear-data.com/by-week)
 
-\
-\
+**Answer (W.E.B. Du Bois):** Du Bois's charts center *visibility* and *power* -- at a time when white researchers mostly described Black Americans from the outside, his team showed Black progress (land ownership, literacy, businesses) using data they collected themselves. They also use *emotion and embodiment*: the bold colors and unusual shapes (spirals, hand-drawn bars) make people stop and look, and some charts visually connect to people's lives instead of feeling cold. A simple bar chart could show the same numbers, but it wouldn't grab attention at a world's fair or push back against the stereotypes of the time the way these did.
+
+**Answer (Long COVID):** The NYT piece uses *embodiment* and *emotion* by showing one person's daily data (energy, symptoms, good and bad days) instead of national case counts. That makes long COVID feel real and personal in a way an average or a scatterplot couldn't. The trade-off is that it's only one person, so it gives *context* and lived experience but not a general picture.
 
 ### ✏️ Read Data Feminism
 
 For a deeper treatment of similar topics, and more examples, read [Data Feminism](https://data-feminism.mitpress.mit.edu/).
 
-\
-\
-\
-\
 
 ## Critique
 
@@ -233,10 +208,12 @@ Think about the following questions:
 -   Can the data graphic be described in terms of the Grammar of Graphics (frame, glyphs, aesthetics, facet, scale, guide)? If so, please describe.
 -   Critique and/or praise the visualization choices made by the designer. Do they work? Are they misleading? Thought-provoking? Are there things that you would have done differently?
 
-\
-\
-\
-\
+**Answer:** *(Fill in with whichever graphic your group picked from the MDSR list -- the prompts are about a specific graphic, so the answer depends on which one.)* General template I used:
+
+-   Story: what's the one main message? (e.g., "X has been increasing over time" or "Group A is very different from Group B").
+-   Grammar of graphics: frame = what's on the x/y axes; glyphs = points/lines/bars; aesthetics = what color/size/shape represent; facets = whether it's split into panels; scale = log vs linear, color scale; guide = legend and labels.
+-   Critique: is the axis cut off or stretched? Are there too many colors? Is it relying on area or angle (hard to judge) instead of position or length? Would a simpler chart tell the story better?
+
 
 ## Design Details
 
@@ -278,6 +255,8 @@ Visual perception is selective, and our attention is often drawn to contrasts fr
 
 ![](https://mac-stat.github.io/images/112/contrast.png)
 
+**Answer:** The one shape that's different from the rest (in color/shape) jumps out right away, even though it's the same size as everything else. That's selectivity: contrast grabs attention, so in our own viz we should make the important part different and keep everything else muted.
+
 ### ✏️ Notice Familiarity
 
 Our eyes are drawn to familiar patterns. We observe what we know and expect.
@@ -288,14 +267,14 @@ Our eyes are drawn to familiar patterns. We observe what we know and expect.
 
 ![](https://mac-stat.github.io/images/112/rose1.png)
 
+**Answer:** At first it just looks like a rose. I didn't notice anything else until I was told to look closer.
+
 ### ✏️ Revisit Rose Image
 
 Revisit the rose image above. Do you notice anything in the shadows? Go to <https://mac-stat.github.io/images/112/rose2.png> for an image.
 
-\
-\
-\
-\
+**Answer:** There's a hidden image in the shadows of the petals *(describe what rose2.png shows here)*. Once you know it's there, you can't unsee it. That's familiarity: we see what we expect, so the hidden pattern stays invisible until we're told to look for it. For data viz, this means we should present patterns in forms people already recognize, and point out the key pattern if it isn't obvious.
+
 
 ## Wrapping up
 
@@ -304,8 +283,3 @@ If you finish early:
 -   Work on homework if not done already
 -   Complete any activities you haven't finished yet, eg, spatial viz, the optional but fun exercises in the Multivariate viz and Bivariate viz activities.
 -   If you've done all that, explore some datasets in [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/master).
-
-\
-\
-\
-\

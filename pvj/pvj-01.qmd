@@ -9,7 +9,7 @@ Add content here
 ```{r}
 library(tidyverse)
 
-isopods <- read_csv("/Users/kle/Documents/GitHub/ds112-portfolio-khue2608/real_isopod_data.csv")
+isopods <- read_csv("../real_isopod_data.csv")
 
 glimpse(isopods)
 head(isopods)
