@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Reshape – COMP/STAT212 Portfolio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../ica/11-joining-data.html" rel="next">
+<link href="../ica/09-dates.html" rel="prev">
+<script src="../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-de8aaa27514dfd90d9ba9eb637b40272.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5246efa9620190a983835250993f6ee0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-de8aaa27514dfd90d9ba9eb637b40272.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"implied",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"en"
+  });
+});
+</script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="stylesheet" href="../style/custom.css">
+</head>
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ica/quarto-demo.html">In-Class Activities</a></li><li class="breadcrumb-item"><a href="../ica/10-reshaping-data.html"><span class="chapter-title">Reshape</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Khue Le</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Personal Viz Journey</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pvj/pvj-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">TidyTuesday</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tt/2025-07-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TidyTuesday Sample 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tt/2025-07-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TidyTuesday Sample 2</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Pre-Class Learnings</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pcl/pcl.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pre-Class Learning Summaries</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">In-Class Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/quarto-demo.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">My first Quarto document</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/ica-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ICA Sample 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/03-univariate-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Univariate Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/04-bivariate-viz-exercises.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bivariate Viz — Exercises</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/05-multivariate-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multivariate Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/06-spatial-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Spatial Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/07-effective-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Effective Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/08-wrangling-verbs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Wrangle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/09-dates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/10-reshaping-data.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Reshape</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/11-joining-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Join</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/12-factors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Factors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/13-strings.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Strings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/15-data-import.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Data Import</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extras</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../extra/extra-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Extra Sample 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../extra/extra-sample2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Extra Sample 2</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#sleep-study" id="toc-sleep-study" class="nav-link active" data-scroll-target="#sleep-study">Sleep Study</a>
+  <ul class="collapse">
+<li><a href="#identify-units" id="toc-identify-units" class="nav-link" data-scroll-target="#identify-units">✏️ Identify Units</a></li>
+  <li><a href="#sketch-long-data" id="toc-sketch-long-data" class="nav-link" data-scroll-target="#sketch-long-data">✏️ Sketch Long Data</a></li>
+  <li><a href="#choose-reshape-tool" id="toc-choose-reshape-tool" class="nav-link" data-scroll-target="#choose-reshape-tool">✏️ Choose Reshape Tool</a></li>
+  <li><a href="#pivot-longer" id="toc-pivot-longer" class="nav-link" data-scroll-target="#pivot-longer">✏️ Pivot Longer</a></li>
+  <li><a href="#use-names_prefix" id="toc-use-names_prefix" class="nav-link" data-scroll-target="#use-names_prefix">✏️ Use <code>names_prefix</code></a></li>
+  <li><a href="#plot-reaction-time" id="toc-plot-reaction-time" class="nav-link" data-scroll-target="#plot-reaction-time">✏️ Plot Reaction Time</a></li>
+  <li><a href="#plot-subjects-together" id="toc-plot-subjects-together" class="nav-link" data-scroll-target="#plot-subjects-together">✏️ Plot Subjects Together</a></li>
+  <li><a href="#plot-subjects-separately" id="toc-plot-subjects-separately" class="nav-link" data-scroll-target="#plot-subjects-separately">✏️ Plot Subjects Separately</a></li>
+  <li><a href="#summarize-sleep-plots" id="toc-summarize-sleep-plots" class="nav-link" data-scroll-target="#summarize-sleep-plots">✏️ Summarize Sleep Plots</a></li>
+  <li><a href="#pivot-wider" id="toc-pivot-wider" class="nav-link" data-scroll-target="#pivot-wider">✏️ Pivot Wider</a></li>
+  <li><a href="#name-wide-columns" id="toc-name-wide-columns" class="nav-link" data-scroll-target="#name-wide-columns">✏️ Name Wide Columns</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#billboard-charts" id="toc-billboard-charts" class="nav-link" data-scroll-target="#billboard-charts">Billboard Charts</a>
+  <ul class="collapse">
+<li><a href="#plot-week-2-vs-week-1" id="toc-plot-week-2-vs-week-1" class="nav-link" data-scroll-target="#plot-week-2-vs-week-1">✏️ Plot Week 2 vs Week 1</a></li>
+  <li><a href="#find-dropping-songs" id="toc-find-dropping-songs" class="nav-link" data-scroll-target="#find-dropping-songs">✏️ Find Dropping Songs</a></li>
+  <li><a href="#build-nov_1999" id="toc-build-nov_1999" class="nav-link" data-scroll-target="#build-nov_1999">✏️ Build <code>nov_1999</code></a></li>
+  <li><a href="#plot-rankings-over-time" id="toc-plot-rankings-over-time" class="nav-link" data-scroll-target="#plot-rankings-over-time">✏️ Plot Rankings Over Time</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#daily-show" id="toc-daily-show" class="nav-link" data-scroll-target="#daily-show">Daily Show</a>
+  <ul class="collapse">
+<li><a href="#find-top-15-guests" id="toc-find-top-15-guests" class="nav-link" data-scroll-target="#find-top-15-guests">✏️ Find Top 15 Guests</a></li>
+  <li><a href="#build-appearances-table" id="toc-build-appearances-table" class="nav-link" data-scroll-target="#build-appearances-table">✏️ Build Appearances Table</a></li>
+  <li><a href="#recreate-article-figure" id="toc-recreate-article-figure" class="nav-link" data-scroll-target="#recreate-article-figure">✏️ Recreate Article Figure</a></li>
+  </ul>
+</li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ica/quarto-demo.html">In-Class Activities</a></li><li class="breadcrumb-item"><a href="../ica/10-reshaping-data.html"><span class="chapter-title">Reshape</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Reshape</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="sleep-study" class="level2"><h2 class="anchored" data-anchor-id="sleep-study">Sleep Study</h2>
+<section id="identify-units" class="level3"><h3 class="anchored" data-anchor-id="identify-units">✏️ Identify Units</h3>
+<p>Consider data on a sleep study in which subjects received only 3 hours of sleep per night. Each day, their reaction time to a stimulus (in ms) was recorded.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/sleep_wide.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a><span class="fu">head</span>(sleep_wide)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>  Subject  day_0  day_1  day_2  day_3  day_4  day_5  day_6  day_7  day_8  day_9
+1     308 249.56 258.70 250.80 321.44 356.85 414.69 382.20 290.15 430.59 466.35
+2     309 222.73 205.27 202.98 204.71 207.72 215.96 213.63 217.73 224.30 237.31
+3     310 199.05 194.33 234.32 232.84 229.31 220.46 235.42 255.75 261.01 247.52
+4     330 321.54 300.40 283.86 285.13 285.80 297.59 280.24 318.26 305.35 354.05
+5     331 287.61 285.00 301.82 320.12 316.28 293.32 290.08 334.82 293.75 371.58
+6     332 234.86 242.81 272.96 309.77 317.46 310.00 454.16 346.83 330.30 253.86</code></pre>
+</div>
+</div>
+<p>What are the units of observation in <code>sleep_wide</code>?</p>
+<p><strong>Answer:</strong> Each row is one subject (person) in the study.</p>
+</section><section id="sketch-long-data" class="level3"><h3 class="anchored" data-anchor-id="sketch-long-data">✏️ Sketch Long Data</h3>
+<p>Suppose I ask you to plot each subject’s reaction time (y-axis) vs the number of days of sleep restriction (x-axis). “Sketch” out in words what the first few rows of the data need to look like in order to do this. It might help to think about what you’d need to complete the plotting frame:</p>
+<p><code>ggplot(___, aes(y = ___, x = ___, color = ___))</code></p>
+<p><strong>Answer:</strong> We need 3 columns: <code>Subject</code>, <code>day</code>, and <code>reaction_time</code>, where each row is one subject on one day. So subject 308 would have 10 rows (day 0, day 1, …, day 9), each with their reaction time that day. Then the frame is <code>ggplot(sleep_long, aes(y = reaction_time, x = day, color = Subject))</code>.</p>
+</section><section id="choose-reshape-tool" class="level3"><h3 class="anchored" data-anchor-id="choose-reshape-tool">✏️ Choose Reshape Tool</h3>
+<p>How can you obtain the dataset you sketched in ✏️ Sketch Long Data?</p>
+<ul>
+<li>just using <code>sleep_wide</code>
+</li>
+<li><code>pivot_longer()</code></li>
+<li><code>pivot_wider()</code></li>
+</ul>
+<p><strong>Answer:</strong> <code>pivot_longer()</code> – we need to turn the day columns into rows.</p>
+</section><section id="pivot-longer" class="level3"><h3 class="anchored" data-anchor-id="pivot-longer">✏️ Pivot Longer</h3>
+<p>To plot reaction time by day for each subject, we need to reshape the data into a <strong>long</strong> format where each row represents a subject/day combination. Specifically, we want a dataset with 3 columns and a first few rows that look something like this:</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: right;">Subject</th>
+<th style="text-align: right;">day</th>
+<th style="text-align: right;">reaction_time</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">249.56</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">258.70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">250.80</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>pivot_longer()</code> to create the long-format dataset above. Show the first 3 lines (<code>head(3)</code>), which should be <em>similar</em> to those above. Follow-up: Thinking forward to plotting reaction time vs day for each subject, what would you like to fix / change about this dataset?</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># For cols, try 2 approaches: using - and starts_with</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject, <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  Subject day   reaction_time
+    &lt;int&gt; &lt;chr&gt;         &lt;dbl&gt;
+1     308 day_0          250.
+2     308 day_1          259.
+3     308 day_2          251.</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"day"</span>), <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  Subject day   reaction_time
+    &lt;int&gt; &lt;chr&gt;         &lt;dbl&gt;
+1     308 day_0          250.
+2     308 day_1          259.
+3     308 day_2          251.</code></pre>
+</div>
+</div>
+<p><strong>Follow-up:</strong> The <code>day</code> column says “day_0”, “day_1”, etc. instead of just the number, and it’s stored as text (character), not a number. I’d want it to just be 0, 1, 2, … as a number.</p>
+</section><section id="use-names_prefix" class="level3"><h3 class="anchored" data-anchor-id="use-names_prefix">✏️ Use <code>names_prefix</code>
+</h3>
+<p>Run this chunk:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="fu">head</span>(sleep_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  Subject day   reaction_time
+    &lt;int&gt; &lt;chr&gt;         &lt;dbl&gt;
+1     308 0              250.
+2     308 1              259.
+3     308 2              251.
+4     308 3              321.
+5     308 4              357.
+6     308 5              415.</code></pre>
+</div>
+</div>
+<p>Follow-up:</p>
+<ul>
+<li>Besides putting each argument on a different line for readability and storing the results, what changed in the code?
+<ul>
+<li>We added <code>names_prefix = "day_"</code>.</li>
+</ul>
+</li>
+<li>How did this impact how the values are recorded in the <code>day</code> column?
+<ul>
+<li>It removed “day_” from the start of each name, so the column just has “0”, “1”, “2”, … (but still as character/text).</li>
+</ul>
+</li>
+</ul></section><section id="plot-reaction-time" class="level3"><h3 class="anchored" data-anchor-id="plot-reaction-time">✏️ Plot Reaction Time</h3>
+<p>Using <code>sleep_long</code>, construct a line plot of reaction time vs day for each subject. This will look goofy no matter what you do. Why? HINT: look back at <code>head(sleep_long)</code>. What class or type of variables are <code>Subject</code> and <code>day</code>? What do we <em>want</em> them to be?</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">y =</span> reaction_time, <span class="at">x =</span> day, <span class="at">color =</span> Subject)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer:</strong> <code>Subject</code> is stored as a number (integer), so ggplot gives it a continuous color gradient instead of separate colors, and the lines don’t connect properly. <code>day</code> is a character, so it’s treated as categories. We want <code>Subject</code> to be a factor (categorical) and <code>day</code> to be numeric.</p>
+</section><section id="plot-subjects-together" class="level3"><h3 class="anchored" data-anchor-id="plot-subjects-together">✏️ Plot Subjects Together</h3>
+<p>Let’s finalize <code>sleep_long</code> by <em>mutating</em> the <code>Subject</code> variable to be a <code>factor</code> (categorical) and the <code>day</code> variable to be <code>numeric</code> (quantitative). Take note of the <code>mutate()</code> code! You’ll use this type of code a lot.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">Subject =</span> <span class="fu">as.factor</span>(Subject), <span class="at">day =</span> <span class="fu">as.numeric</span>(day))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a><span class="co"># Check it out</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a><span class="co"># Same data, different class</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-label="10"></a><span class="fu">head</span>(sleep_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  Subject   day reaction_time
+  &lt;fct&gt;   &lt;dbl&gt;         &lt;dbl&gt;
+1 308         0          250.
+2 308         1          259.
+3 308         2          251.
+4 308         3          321.
+5 308         4          357.
+6 308         5          415.</code></pre>
+</div>
+</div>
+<p><em>Now</em> make a line plot of reaction time by day for each subject. Put these all on the same frame.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">y =</span> reaction_time, <span class="at">x =</span> day, <span class="at">color =</span> Subject)) <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days of sleep restriction"</span>, <span class="at">y =</span> <span class="st">"Reaction time (ms)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="plot-subjects-separately" class="level3"><h3 class="anchored" data-anchor-id="plot-subjects-separately">✏️ Plot Subjects Separately</h3>
+<p>Make a line plot of reaction time by day for each subject. Put these all on separate frames (one per subject).</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">y =</span> reaction_time, <span class="at">x =</span> day)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Subject) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days of sleep restriction"</span>, <span class="at">y =</span> <span class="st">"Reaction time (ms)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="summarize-sleep-plots" class="level3"><h3 class="anchored" data-anchor-id="summarize-sleep-plots">✏️ Summarize Sleep Plots</h3>
+<p>Summarize what you learned from the plots. For example:</p>
+<ul>
+<li>What’s the general relationship between reaction time and sleep?
+<ul>
+<li>The more days of sleep restriction, the slower people react (reaction time goes up).</li>
+</ul>
+</li>
+<li>Is this the same for everybody? What differs?
+<ul>
+<li>No.&nbsp;Most subjects get slower over time, but by different amounts – some go up a lot (like 337), while a few barely change at all (like 335, who stays pretty flat). People also start at different baseline reaction times, and some subjects’ lines bounce around a lot from day to day.</li>
+</ul>
+</li>
+</ul></section><section id="pivot-wider" class="level3"><h3 class="anchored" data-anchor-id="pivot-wider">✏️ Pivot Wider</h3>
+<p>Make the data <em>wide</em> again, with each day becoming its own column.</p>
+<p>Adjust the code below. What don’t you like about the column labels?</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 11
+  Subject   `0`   `1`   `2`   `3`   `4`   `5`   `6`   `7`   `8`   `9`
+  &lt;fct&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 308      250.  259.  251.  321.  357.  415.  382.  290.  431.  466.
+2 309      223.  205.  203.  205.  208.  216.  214.  218.  224.  237.
+3 310      199.  194.  234.  233.  229.  220.  235.  256.  261.  248.
+4 330      322.  300.  284.  285.  286.  298.  280.  318.  305.  354.
+5 331      288.  285   302.  320.  316.  293.  290.  335.  294.  372.
+6 332      235.  243.  273.  310.  317.  310   454.  347.  330.  254.</code></pre>
+</div>
+</div>
+<p><strong>Answer:</strong> The columns are just named <code>0</code>, <code>1</code>, <code>2</code>, … Numbers as column names are confusing and annoying to use in code (you’d have to put backticks around them).</p>
+</section><section id="name-wide-columns" class="level3"><h3 class="anchored" data-anchor-id="name-wide-columns">✏️ Name Wide Columns</h3>
+<p>Using your intuition, adjust your code from ✏️ Pivot Wider to name the reaction time columns “day_0”, “day_1”, etc.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time, <span class="at">names_prefix =</span> <span class="st">"day_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 11
+  Subject day_0 day_1 day_2 day_3 day_4 day_5 day_6 day_7 day_8 day_9
+  &lt;fct&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 308      250.  259.  251.  321.  357.  415.  382.  290.  431.  466.
+2 309      223.  205.  203.  205.  208.  216.  214.  218.  224.  237.
+3 310      199.  194.  234.  233.  229.  220.  235.  256.  261.  248.
+4 330      322.  300.  284.  285.  286.  298.  280.  318.  305.  354.
+5 331      288.  285   302.  320.  316.  293.  290.  335.  294.  372.
+6 332      235.  243.  273.  310.  317.  310   454.  347.  330.  254.</code></pre>
+</div>
+</div>
+</section></section><section id="billboard-charts" class="level2"><h2 class="anchored" data-anchor-id="billboard-charts">Billboard Charts</h2>
+<section id="plot-week-2-vs-week-1" class="level3"><h3 class="anchored" data-anchor-id="plot-week-2-vs-week-1">✏️ Plot Week 2 vs Week 1</h3>
+<p>Load data on songs that hit the <code>billboard</code> charts around the year 2000. Included for each song is the <code>artist</code> name, <code>track</code> name, the date it hit the charts (<code>date.entered</code>), and <code>wk</code>-related variables that indicate rankings in each subsequent week on the charts:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a><span class="co"># Load data</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-label="2"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-label="3"></a><span class="fu">data</span>(<span class="st">"billboard"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-label="4"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-label="5"></a><span class="co"># Check it out</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-label="6"></a><span class="fu">head</span>(billboard)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 79
+  artist      track date.entered   wk1   wk2   wk3   wk4   wk5   wk6   wk7   wk8
+  &lt;chr&gt;       &lt;chr&gt; &lt;date&gt;       &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 2 Pac       Baby… 2000-02-26      87    82    72    77    87    94    99    NA
+2 2Ge+her     The … 2000-09-02      91    87    92    NA    NA    NA    NA    NA
+3 3 Doors Do… Kryp… 2000-04-08      81    70    68    67    66    57    54    53
+4 3 Doors Do… Loser 2000-10-21      76    76    72    69    67    65    55    59
+5 504 Boyz    Wobb… 2000-04-15      57    34    25    17    17    31    36    49
+6 98^0        Give… 2000-08-19      51    39    34    26    26    19     2     2
+# ℹ 68 more variables: wk9 &lt;dbl&gt;, wk10 &lt;dbl&gt;, wk11 &lt;dbl&gt;, wk12 &lt;dbl&gt;,
+#   wk13 &lt;dbl&gt;, wk14 &lt;dbl&gt;, wk15 &lt;dbl&gt;, wk16 &lt;dbl&gt;, wk17 &lt;dbl&gt;, wk18 &lt;dbl&gt;,
+#   wk19 &lt;dbl&gt;, wk20 &lt;dbl&gt;, wk21 &lt;dbl&gt;, wk22 &lt;dbl&gt;, wk23 &lt;dbl&gt;, wk24 &lt;dbl&gt;,
+#   wk25 &lt;dbl&gt;, wk26 &lt;dbl&gt;, wk27 &lt;dbl&gt;, wk28 &lt;dbl&gt;, wk29 &lt;dbl&gt;, wk30 &lt;dbl&gt;,
+#   wk31 &lt;dbl&gt;, wk32 &lt;dbl&gt;, wk33 &lt;dbl&gt;, wk34 &lt;dbl&gt;, wk35 &lt;dbl&gt;, wk36 &lt;dbl&gt;,
+#   wk37 &lt;dbl&gt;, wk38 &lt;dbl&gt;, wk39 &lt;dbl&gt;, wk40 &lt;dbl&gt;, wk41 &lt;dbl&gt;, wk42 &lt;dbl&gt;,
+#   wk43 &lt;dbl&gt;, wk44 &lt;dbl&gt;, wk45 &lt;dbl&gt;, wk46 &lt;dbl&gt;, wk47 &lt;dbl&gt;, wk48 &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p>In using this data, you’ll need to determine if and when the data needs to be reshaped for the task at hand.</p>
+<p>Construct and summarize a plot of how a song’s Billboard ranking its 2nd week on the chart (y-axis) is related to its ranking the 1st week on the charts (x-axis). Add a reference line <code>geom_abline(intercept = 0, slope = 1)</code>. Since a ranking of 1 is the top of the chart, songs <em>above</em> this line <em>dropped</em> in the rankings from the 1st to 2nd week, and songs <em>below</em> it <em>improved</em>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a><span class="co"># No reshaping needed -- wk1 and wk2 are already separate columns</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a><span class="fu">ggplot</span>(billboard, <span class="fu">aes</span>(<span class="at">y =</span> wk2, <span class="at">x =</span> wk1)) <span class="sc">+</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-label="3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-label="4"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rank in week 1"</span>, <span class="at">y =</span> <span class="st">"Rank in week 2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer:</strong> There’s a strong positive relationship – songs that start high tend to stay high. Most songs are <em>below</em> the line, meaning they improved (moved up the chart) in their second week. Only a handful of songs dropped.</p>
+</section><section id="find-dropping-songs" class="level3"><h3 class="anchored" data-anchor-id="find-dropping-songs">✏️ Find Dropping Songs</h3>
+<p>Use your wrangling tools to identify <em>which</em> songs are those above the line in ✏️ Plot Week 2 vs Week 1, i.e.&nbsp;with rankings that got worse (a bigger number) from week 1 to week 2.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a>billboard <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a>  <span class="fu">filter</span>(wk2 <span class="sc">&gt;</span> wk1) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-label="3"></a>  <span class="fu">select</span>(artist, track, wk1, wk2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7 × 4
+  artist        track                 wk1   wk2
+  &lt;chr&gt;         &lt;chr&gt;               &lt;dbl&gt; &lt;dbl&gt;
+1 Carey, Mariah Crybaby                28    34
+2 Clark, Terri  A Little Gasoline      75    82
+3 Diffie, Joe   The Quittin' Kind      98   100
+4 Hart, Beth    L.A. Song              99   100
+5 Jay-Z         Hey Papi               98   100
+6 Lil' Zane     Callin' Me             83    89
+7 Pearl Jam     Nothing As It Seems    49    70</code></pre>
+</div>
+</div>
+</section><section id="build-nov_1999" class="level3"><h3 class="anchored" data-anchor-id="build-nov_1999">✏️ Build <code>nov_1999</code>
+</h3>
+<p>Define a new dataset, <code>nov_1999</code>, which:</p>
+<ul>
+<li>only includes data on songs that entered the Billboard charts on November 6, 1999</li>
+<li>keeps all variables <em>except</em> <code>track</code> and <code>date.entered</code>. HINT: How can you avoid writing out all the variable names you want to keep?</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a><span class="co"># Define nov_1999</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a>nov_1999 <span class="ot">&lt;-</span> billboard <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-label="3"></a>  <span class="fu">filter</span>(date.entered <span class="sc">==</span> <span class="fu">ymd</span>(<span class="st">"1999-11-06"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-label="4"></a>  <span class="fu">select</span>(<span class="sc">-</span>track, <span class="sc">-</span>date.entered)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-label="5"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-label="6"></a><span class="co"># Confirm that nov_1999 has 2 rows (songs) and 77 columns</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-label="7"></a><span class="fu">dim</span>(nov_1999)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1]  2 77</code></pre>
+</div>
+</div>
+</section><section id="plot-rankings-over-time" class="level3"><h3 class="anchored" data-anchor-id="plot-rankings-over-time">✏️ Plot Rankings Over Time</h3>
+<p>Create and discuss a visualization of the rankings (y-axis) over time (x-axis) for the 2 songs in <code>nov_1999</code>. There are hints below (if you scroll), but you’re encouraged to play around and use as few hints as possible.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>nov_1999 <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"wk"</span>), <span class="at">names_to =</span> <span class="st">"week"</span>, <span class="at">names_prefix =</span> <span class="st">"wk"</span>, <span class="at">values_to =</span> <span class="st">"rank"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">as.numeric</span>(week)) <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">color =</span> artist)) <span class="sc">+</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-label="5"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-label="6"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Weeks on the chart"</span>, <span class="at">y =</span> <span class="st">"Billboard rank"</span>, <span class="at">color =</span> <span class="st">"Artist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer:</strong> Both songs entered the chart in the lower ranks, climbed for a while, then dropped back down and fell off the chart after about 20 weeks (the lines stop when the data becomes NA). Note that a <em>lower</em> number is a better rank, so it might be clearer to flip the y-axis with <code>scale_y_reverse()</code>.</p>
+<p>Hints:</p>
+<ul>
+<li>Should you first pivot wider or longer?</li>
+<li>Once you pivot, the week number is turned into a character variable. How can you change it to a number?</li>
+</ul></section></section><section id="daily-show" class="level2"><h2 class="anchored" data-anchor-id="daily-show">Daily Show</h2>
+<section id="find-top-15-guests" class="level3"><h3 class="anchored" data-anchor-id="find-top-15-guests">✏️ Find Top 15 Guests</h3>
+<p>The data associated with <a href="https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/">this article</a> is available in the <code>fivethirtyeight</code> package, and is loaded into <code>daily</code> below. It includes a list of every guest to ever appear on Jon Stewart’s The Daily Show, a “late-night talk and satirical news” program (per Wikipedia). Check out the dataset and note that when multiple people appeared together, each person receives their own line:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-label="1"></a><span class="fu">library</span>(fivethirtyeight)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-label="2"></a><span class="fu">data</span>(<span class="st">"daily_show_guests"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-label="3"></a>daily <span class="ot">&lt;-</span> daily_show_guests</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>In analyzing this data, you’ll need to determine if and when the data needs to be reshaped.</p>
+<p>Identify the 15 guests that appeared the most. (This isn’t a very diverse guest list!)</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-label="2"></a>  <span class="fu">count</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-label="3"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-label="4"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 2
+   raw_guest_list        n
+   &lt;chr&gt;             &lt;int&gt;
+ 1 Fareed Zakaria       19
+ 2 Denis Leary          17
+ 3 Brian Williams       16
+ 4 Paul Rudd            13
+ 5 Ricky Gervais        13
+ 6 Tom Brokaw           12
+ 7 Bill O'Reilly        10
+ 8 Reza Aslan           10
+ 9 Richard Lewis        10
+10 Will Ferrell         10
+11 Sarah Vowell          9
+12 Adam Sandler          8
+13 Ben Affleck           8
+14 Louis C.K.            8
+15 Maggie Gyllenhaal     8</code></pre>
+</div>
+</div>
+</section><section id="build-appearances-table" class="level3"><h3 class="anchored" data-anchor-id="build-appearances-table">✏️ Build Appearances Table</h3>
+<p>CHALLENGE: Create the following data set containing 19 columns:</p>
+<ul>
+<li>The first column should have the 15 guests with the highest number of total appearances on the show, listed in descending order of number of appearances.</li>
+<li>17 columns should show the number of appearances of the corresponding guest in each year from 1999 to 2015 (one per column).</li>
+<li>Another column should show the total number of appearances for the corresponding guest over the entire duration of the show.</li>
+</ul>
+<p>There are hints below (if you scroll), but you’re encouraged to play around and use as few hints as possible.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-label="2"></a>  <span class="fu">count</span>(year, raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-label="3"></a>  <span class="fu">group_by</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-label="6"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-label="7"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-label="8"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 19
+   raw_guest_list  total `1999` `2000` `2001` `2002` `2003` `2004` `2005` `2006`
+   &lt;chr&gt;           &lt;int&gt;  &lt;int&gt;  &lt;int&gt;  &lt;int&gt;  &lt;int&gt;  &lt;int&gt;  &lt;int&gt;  &lt;int&gt;  &lt;int&gt;
+ 1 Fareed Zakaria     19      0      0      1      0      1      2      2      2
+ 2 Denis Leary        17      1      0      1      2      1      0      0      1
+ 3 Brian Williams     16      0      0      0      0      1      1      2      1
+ 4 Paul Rudd          13      1      0      1      1      1      1      1      0
+ 5 Ricky Gervais      13      0      0      0      0      0      0      1      2
+ 6 Tom Brokaw         12      0      0      0      1      0      2      1      0
+ 7 Richard Lewis      10      1      0      2      2      1      1      0      0
+ 8 Will Ferrell       10      0      1      1      0      1      1      1      1
+ 9 Bill O'Reilly      10      0      0      1      1      0      1      1      0
+10 Reza Aslan         10      0      0      0      0      0      0      1      2
+11 Sarah Vowell        9      0      0      0      1      0      1      1      1
+12 Adam Sandler        8      1      2      0      1      0      0      0      1
+13 Ben Affleck         8      0      0      0      0      2      0      0      1
+14 Maggie Gyllenh…     8      0      0      0      0      1      0      1      1
+15 Louis C.K.          8      0      0      0      0      0      0      0      1
+# ℹ 9 more variables: `2007` &lt;int&gt;, `2008` &lt;int&gt;, `2009` &lt;int&gt;, `2010` &lt;int&gt;,
+#   `2011` &lt;int&gt;, `2012` &lt;int&gt;, `2013` &lt;int&gt;, `2014` &lt;int&gt;, `2015` &lt;int&gt;</code></pre>
+</div>
+</div>
+<p>This puts <code>total</code> as the 2nd column. To match the layout exactly, I could add <code>relocate(total, .after = last_col())</code>.</p>
+<p>HINTS: There are lots of ways to do this. You don’t necessarily need all of these hints.</p>
+<ul>
+<li>First obtain the number of times a guest appears each year.</li>
+<li>Add a new column which includes the total number of times a guest appears across all years.</li>
+<li>Pivot (longer or wider?). When you do, use <code>values_fill = 0</code> to replace NA values with 0.</li>
+<li>Arrange, then keep the top 15.</li>
+</ul></section><section id="recreate-article-figure" class="level3"><h3 class="anchored" data-anchor-id="recreate-article-figure">✏️ Recreate Article Figure</h3>
+<p>Let’s recreate the first figure from <a href="https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/">the article</a>. This groups all guests into 3 broader occupational categories. However, our current data has 18 categories:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-label="1"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-label="2"></a>  <span class="fu">count</span>(group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 18 × 2
+   group              n
+   &lt;chr&gt;          &lt;int&gt;
+ 1 Academic         103
+ 2 Acting           930
+ 3 Advocacy          24
+ 4 Athletics         52
+ 5 Business          25
+ 6 Clergy             8
+ 7 Comedy           150
+ 8 Consultant        18
+ 9 Government        40
+10 Media            751
+11 Military          16
+12 Misc              45
+13 Musician         123
+14 Political Aide    36
+15 Politician       308
+16 Science           28
+17 media              5
+18 &lt;NA&gt;              31</code></pre>
+</div>
+</div>
+<p>Let’s define a new dataset that includes a new variable, <code>broad_group</code>, that buckets these 18 categories into the 3 bigger ones used in the article. And get rid of any rows missing information on <code>broad_group</code>. You’ll learn the code soon! For now, just run this chunk:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-label="1"></a>plot_data <span class="ot">&lt;-</span> daily <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">broad_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb34-3"><a href="#cb34-3" aria-label="3"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Acting"</span>, <span class="st">"Athletics"</span>, <span class="st">"Comedy"</span>, <span class="st">"Musician"</span>) <span class="sc">~</span> <span class="st">"Acting, Comedy &amp; Music"</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-label="4"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"media"</span>, <span class="st">"Science"</span>, <span class="st">"Academic"</span>, <span class="st">"Consultant"</span>, <span class="st">"Clergy"</span>) <span class="sc">~</span> <span class="st">"Media"</span>,</span>
+<span id="cb34-5"><a href="#cb34-5" aria-label="5"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Politician"</span>, <span class="st">"Political Aide"</span>, <span class="st">"Government"</span>, <span class="st">"Military"</span>, <span class="st">"Business"</span>, <span class="st">"Advocacy"</span>) <span class="sc">~</span> <span class="st">"Government and Politics"</span>,</span>
+<span id="cb34-6"><a href="#cb34-6" aria-label="6"></a>    <span class="at">.default =</span> <span class="cn">NA</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-label="7"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-label="8"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(broad_group))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Now, using the <code>broad_group</code> variable in <code>plot_data</code>, recreate the graphic from the article, with three different lines showing the fraction of guests in each group over time. Note: You’ll have to wrangle the data first.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a>plot_data <span class="sc">|&gt;</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-label="2"></a>  <span class="fu">count</span>(year, broad_group) <span class="sc">|&gt;</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-label="3"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">fraction =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-label="5"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> fraction, <span class="at">color =</span> broad_group)) <span class="sc">+</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-label="7"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-label="8"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-label="9"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Share of guests"</span>, <span class="at">color =</span> <span class="st">"Occupation"</span>,</span>
+<span id="cb35-10"><a href="#cb35-10" aria-label="10"></a>         <span class="at">title =</span> <span class="st">"Who got to be on The Daily Show?"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="10-reshaping-data_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In 1999 the guests were mostly actors, comedians, and musicians (around 90%), but that share dropped over time as more media and political guests appeared. By the end, the three groups were much closer together.</p>
+
+
+<!-- -->
+
+</section></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Gregory Belenky, Nancy J. Wesensten, David R. Thorne, Maria L. Thomas, Helen C. Sing, Daniel P. Redmond, Michael B. Russo and Thomas J. Balkin (2003) Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study. Journal of Sleep Research 12, 1–12.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
+      <a href="../ica/09-dates.html" class="pagination-link" aria-label="Dates">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Dates</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../ica/11-joining-data.html" class="pagination-link" aria-label="Join">
+        <span class="nav-page-text"><span class="chapter-title">Join</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb36-1"><a href="#cb36-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Reshape"</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-label="3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-label="4"></a><span class="co">---</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-label="5"></a></span>
+<span id="cb36-8"><a href="#cb36-8" aria-label="6"></a><span class="in">```{r}</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-label="7"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb36-10"><a href="#cb36-10" aria-label="8"></a><span class="in">```</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-label="9"></a></span>
+<span id="cb36-12"><a href="#cb36-12" aria-label="10"></a><span class="fu">## Sleep Study</span></span>
+<span id="cb36-13"><a href="#cb36-13" aria-label="11"></a></span>
+<span id="cb36-14"><a href="#cb36-14" aria-label="12"></a><span class="fu">### ✏️ Identify Units</span></span>
+<span id="cb36-15"><a href="#cb36-15" aria-label="13"></a></span>
+<span id="cb36-16"><a href="#cb36-16" aria-label="14"></a>Consider data on a sleep study in which subjects received only 3 hours of sleep per night.  Each day, their reaction time to a stimulus (in ms) was recorded.<span class="ot">[^10-reshaping-data-1]</span></span>
+<span id="cb36-17"><a href="#cb36-17" aria-label="15"></a></span>
+<span id="cb36-18"><a href="#cb36-18" aria-label="16"></a><span class="ot">[^10-reshaping-data-1]: </span>Gregory Belenky, Nancy J. Wesensten, David R. Thorne, Maria L. Thomas, Helen C. Sing, Daniel P. Redmond, Michael B. Russo and Thomas J. Balkin (2003) Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study. Journal of Sleep Research 12, 1–12.</span>
+<span id="cb36-19"><a href="#cb36-19" aria-label="17"></a></span>
+<span id="cb36-22"><a href="#cb36-22" aria-label="18"></a><span class="in">```{r}</span></span>
+<span id="cb36-23"><a href="#cb36-23" aria-label="19"></a>sleep_wide <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://mac-stat.github.io/data/sleep_wide.csv"</span>)</span>
+<span id="cb36-24"><a href="#cb36-24" aria-label="20"></a></span>
+<span id="cb36-25"><a href="#cb36-25" aria-label="21"></a><span class="fu">head</span>(sleep_wide)</span>
+<span id="cb36-26"><a href="#cb36-26" aria-label="22"></a><span class="in">```</span></span>
+<span id="cb36-27"><a href="#cb36-27" aria-label="23"></a></span>
+<span id="cb36-28"><a href="#cb36-28" aria-label="24"></a>What are the units of observation in <span class="in">`sleep_wide`</span>?</span>
+<span id="cb36-29"><a href="#cb36-29" aria-label="25"></a></span>
+<span id="cb36-30"><a href="#cb36-30" aria-label="26"></a>**Answer:** Each row is one subject (person) in the study.</span>
+<span id="cb36-31"><a href="#cb36-31" aria-label="27"></a></span>
+<span id="cb36-32"><a href="#cb36-32" aria-label="28"></a><span class="fu">### ✏️ Sketch Long Data</span></span>
+<span id="cb36-33"><a href="#cb36-33" aria-label="29"></a></span>
+<span id="cb36-34"><a href="#cb36-34" aria-label="30"></a>Suppose I ask you to plot each subject's reaction time (y-axis) vs the number of days of sleep restriction (x-axis). "Sketch" out in words what the first few rows of the data need to look like in order to do this. It might help to think about what you'd need to complete the plotting frame:</span>
+<span id="cb36-35"><a href="#cb36-35" aria-label="31"></a></span>
+<span id="cb36-36"><a href="#cb36-36" aria-label="32"></a><span class="in">`ggplot(___, aes(y = ___, x = ___, color = ___))`</span></span>
+<span id="cb36-37"><a href="#cb36-37" aria-label="33"></a></span>
+<span id="cb36-38"><a href="#cb36-38" aria-label="34"></a>**Answer:** We need 3 columns: <span class="in">`Subject`</span>, <span class="in">`day`</span>, and <span class="in">`reaction_time`</span>, where each row is one subject on one day. So subject 308 would have 10 rows (day 0, day 1, ..., day 9), each with their reaction time that day. Then the frame is <span class="in">`ggplot(sleep_long, aes(y = reaction_time, x = day, color = Subject))`</span>.</span>
+<span id="cb36-39"><a href="#cb36-39" aria-label="35"></a></span>
+<span id="cb36-40"><a href="#cb36-40" aria-label="36"></a><span class="fu">### ✏️ Choose Reshape Tool</span></span>
+<span id="cb36-41"><a href="#cb36-41" aria-label="37"></a></span>
+<span id="cb36-42"><a href="#cb36-42" aria-label="38"></a>How can you obtain the dataset you sketched in ✏️ Sketch Long Data?</span>
+<span id="cb36-43"><a href="#cb36-43" aria-label="39"></a></span>
+<span id="cb36-44"><a href="#cb36-44" aria-label="40"></a><span class="ss">-   </span>just using <span class="in">`sleep_wide`</span></span>
+<span id="cb36-45"><a href="#cb36-45" aria-label="41"></a><span class="ss">-   </span><span class="in">`pivot_longer()`</span></span>
+<span id="cb36-46"><a href="#cb36-46" aria-label="42"></a><span class="ss">-   </span><span class="in">`pivot_wider()`</span></span>
+<span id="cb36-47"><a href="#cb36-47" aria-label="43"></a></span>
+<span id="cb36-48"><a href="#cb36-48" aria-label="44"></a>**Answer:** <span class="in">`pivot_longer()`</span> -- we need to turn the day columns into rows.</span>
+<span id="cb36-49"><a href="#cb36-49" aria-label="45"></a></span>
+<span id="cb36-50"><a href="#cb36-50" aria-label="46"></a></span>
+<span id="cb36-51"><a href="#cb36-51" aria-label="47"></a><span class="fu">### ✏️ Pivot Longer</span></span>
+<span id="cb36-52"><a href="#cb36-52" aria-label="48"></a></span>
+<span id="cb36-53"><a href="#cb36-53" aria-label="49"></a>To plot reaction time by day for each subject, we need to reshape the data into a **long** format where each row represents a subject/day combination. Specifically, we want a dataset with 3 columns and a first few rows that look something like this:</span>
+<span id="cb36-54"><a href="#cb36-54" aria-label="50"></a></span>
+<span id="cb36-55"><a href="#cb36-55" aria-label="51"></a><span class="pp">|</span> Subject <span class="pp">|</span> day <span class="pp">|</span> reaction_time <span class="pp">|</span></span>
+<span id="cb36-56"><a href="#cb36-56" aria-label="52"></a><span class="pp">|--------:|----:|--------------:|</span></span>
+<span id="cb36-57"><a href="#cb36-57" aria-label="53"></a><span class="pp">|</span>     308 <span class="pp">|</span>   0 <span class="pp">|</span>        249.56 <span class="pp">|</span></span>
+<span id="cb36-58"><a href="#cb36-58" aria-label="54"></a><span class="pp">|</span>     308 <span class="pp">|</span>   1 <span class="pp">|</span>        258.70 <span class="pp">|</span></span>
+<span id="cb36-59"><a href="#cb36-59" aria-label="55"></a><span class="pp">|</span>     308 <span class="pp">|</span>   2 <span class="pp">|</span>        250.80 <span class="pp">|</span></span>
+<span id="cb36-60"><a href="#cb36-60" aria-label="56"></a></span>
+<span id="cb36-61"><a href="#cb36-61" aria-label="57"></a>Use <span class="in">`pivot_longer()`</span> to create the long-format dataset above. Show the first 3 lines (<span class="in">`head(3)`</span>), which should be *similar* to those above. Follow-up: Thinking forward to plotting reaction time vs day for each subject, what would you like to fix / change about this dataset?</span>
+<span id="cb36-62"><a href="#cb36-62" aria-label="58"></a></span>
+<span id="cb36-65"><a href="#cb36-65" aria-label="59"></a><span class="in">```{r}</span></span>
+<span id="cb36-66"><a href="#cb36-66" aria-label="60"></a><span class="co"># For cols, try 2 approaches: using - and starts_with</span></span>
+<span id="cb36-67"><a href="#cb36-67" aria-label="61"></a>sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb36-68"><a href="#cb36-68" aria-label="62"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject, <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-69"><a href="#cb36-69" aria-label="63"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span>
+<span id="cb36-70"><a href="#cb36-70" aria-label="64"></a></span>
+<span id="cb36-71"><a href="#cb36-71" aria-label="65"></a>sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb36-72"><a href="#cb36-72" aria-label="66"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"day"</span>), <span class="at">names_to =</span> <span class="st">"day"</span>, <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-73"><a href="#cb36-73" aria-label="67"></a>  <span class="fu">head</span>(<span class="dv">3</span>)</span>
+<span id="cb36-74"><a href="#cb36-74" aria-label="68"></a><span class="in">```</span></span>
+<span id="cb36-75"><a href="#cb36-75" aria-label="69"></a></span>
+<span id="cb36-76"><a href="#cb36-76" aria-label="70"></a>**Follow-up:** The <span class="in">`day`</span> column says "day_0", "day_1", etc. instead of just the number, and it's stored as text (character), not a number. I'd want it to just be 0, 1, 2, ... as a number.</span>
+<span id="cb36-77"><a href="#cb36-77" aria-label="71"></a></span>
+<span id="cb36-78"><a href="#cb36-78" aria-label="72"></a><span class="fu">### ✏️ Use `names_prefix`</span></span>
+<span id="cb36-79"><a href="#cb36-79" aria-label="73"></a></span>
+<span id="cb36-80"><a href="#cb36-80" aria-label="74"></a>Run this chunk:</span>
+<span id="cb36-81"><a href="#cb36-81" aria-label="75"></a></span>
+<span id="cb36-84"><a href="#cb36-84" aria-label="76"></a><span class="in">```{r}</span></span>
+<span id="cb36-85"><a href="#cb36-85" aria-label="77"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb36-86"><a href="#cb36-86" aria-label="78"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb36-87"><a href="#cb36-87" aria-label="79"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb36-88"><a href="#cb36-88" aria-label="80"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb36-89"><a href="#cb36-89" aria-label="81"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>)</span>
+<span id="cb36-90"><a href="#cb36-90" aria-label="82"></a></span>
+<span id="cb36-91"><a href="#cb36-91" aria-label="83"></a><span class="fu">head</span>(sleep_long)</span>
+<span id="cb36-92"><a href="#cb36-92" aria-label="84"></a><span class="in">```</span></span>
+<span id="cb36-93"><a href="#cb36-93" aria-label="85"></a></span>
+<span id="cb36-94"><a href="#cb36-94" aria-label="86"></a>Follow-up:</span>
+<span id="cb36-95"><a href="#cb36-95" aria-label="87"></a></span>
+<span id="cb36-96"><a href="#cb36-96" aria-label="88"></a><span class="ss">-   </span>Besides putting each argument on a different line for readability and storing the results, what changed in the code?</span>
+<span id="cb36-97"><a href="#cb36-97" aria-label="89"></a><span class="ss">    -   </span>We added <span class="in">`names_prefix = "day_"`</span>.</span>
+<span id="cb36-98"><a href="#cb36-98" aria-label="90"></a><span class="ss">-   </span>How did this impact how the values are recorded in the <span class="in">`day`</span> column?</span>
+<span id="cb36-99"><a href="#cb36-99" aria-label="91"></a><span class="ss">    -   </span>It removed "day_" from the start of each name, so the column just has "0", "1", "2", ... (but still as character/text).</span>
+<span id="cb36-100"><a href="#cb36-100" aria-label="92"></a></span>
+<span id="cb36-101"><a href="#cb36-101" aria-label="93"></a><span class="fu">### ✏️ Plot Reaction Time</span></span>
+<span id="cb36-102"><a href="#cb36-102" aria-label="94"></a></span>
+<span id="cb36-103"><a href="#cb36-103" aria-label="95"></a>Using <span class="in">`sleep_long`</span>, construct a line plot of reaction time vs day for each subject. This will look goofy no matter what you do. Why? HINT: look back at <span class="in">`head(sleep_long)`</span>. What class or type of variables are <span class="in">`Subject`</span> and <span class="in">`day`</span>? What do we *want* them to be?</span>
+<span id="cb36-104"><a href="#cb36-104" aria-label="96"></a></span>
+<span id="cb36-107"><a href="#cb36-107" aria-label="97"></a><span class="in">```{r}</span></span>
+<span id="cb36-108"><a href="#cb36-108" aria-label="98"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">y =</span> reaction_time, <span class="at">x =</span> day, <span class="at">color =</span> Subject)) <span class="sc">+</span></span>
+<span id="cb36-109"><a href="#cb36-109" aria-label="99"></a>  <span class="fu">geom_line</span>()</span>
+<span id="cb36-110"><a href="#cb36-110" aria-label="100"></a><span class="in">```</span></span>
+<span id="cb36-111"><a href="#cb36-111" aria-label="101"></a></span>
+<span id="cb36-112"><a href="#cb36-112" aria-label="102"></a>**Answer:** <span class="in">`Subject`</span> is stored as a number (integer), so ggplot gives it a continuous color gradient instead of separate colors, and the lines don't connect properly. <span class="in">`day`</span> is a character, so it's treated as categories. We want <span class="in">`Subject`</span> to be a factor (categorical) and <span class="in">`day`</span> to be numeric.</span>
+<span id="cb36-113"><a href="#cb36-113" aria-label="103"></a></span>
+<span id="cb36-114"><a href="#cb36-114" aria-label="104"></a></span>
+<span id="cb36-115"><a href="#cb36-115" aria-label="105"></a><span class="fu">### ✏️ Plot Subjects Together</span></span>
+<span id="cb36-116"><a href="#cb36-116" aria-label="106"></a></span>
+<span id="cb36-117"><a href="#cb36-117" aria-label="107"></a>Let's finalize <span class="in">`sleep_long`</span> by *mutating* the <span class="in">`Subject`</span> variable to be a <span class="in">`factor`</span> (categorical) and the <span class="in">`day`</span> variable to be <span class="in">`numeric`</span> (quantitative). Take note of the <span class="in">`mutate()`</span> code! You'll use this type of code a lot.</span>
+<span id="cb36-118"><a href="#cb36-118" aria-label="108"></a></span>
+<span id="cb36-121"><a href="#cb36-121" aria-label="109"></a><span class="in">```{r}</span></span>
+<span id="cb36-122"><a href="#cb36-122" aria-label="110"></a>sleep_long <span class="ot">&lt;-</span> sleep_wide <span class="sc">|&gt;</span></span>
+<span id="cb36-123"><a href="#cb36-123" aria-label="111"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">-</span>Subject,</span>
+<span id="cb36-124"><a href="#cb36-124" aria-label="112"></a>               <span class="at">names_to =</span> <span class="st">"day"</span>,</span>
+<span id="cb36-125"><a href="#cb36-125" aria-label="113"></a>               <span class="at">names_prefix =</span> <span class="st">"day_"</span>,</span>
+<span id="cb36-126"><a href="#cb36-126" aria-label="114"></a>               <span class="at">values_to =</span> <span class="st">"reaction_time"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-127"><a href="#cb36-127" aria-label="115"></a>  <span class="fu">mutate</span>(<span class="at">Subject =</span> <span class="fu">as.factor</span>(Subject), <span class="at">day =</span> <span class="fu">as.numeric</span>(day))</span>
+<span id="cb36-128"><a href="#cb36-128" aria-label="116"></a></span>
+<span id="cb36-129"><a href="#cb36-129" aria-label="117"></a><span class="co"># Check it out</span></span>
+<span id="cb36-130"><a href="#cb36-130" aria-label="118"></a><span class="co"># Same data, different class</span></span>
+<span id="cb36-131"><a href="#cb36-131" aria-label="119"></a><span class="fu">head</span>(sleep_long)</span>
+<span id="cb36-132"><a href="#cb36-132" aria-label="120"></a><span class="in">```</span></span>
+<span id="cb36-133"><a href="#cb36-133" aria-label="121"></a></span>
+<span id="cb36-134"><a href="#cb36-134" aria-label="122"></a>*Now* make a line plot of reaction time by day for each subject. Put these all on the same frame.</span>
+<span id="cb36-135"><a href="#cb36-135" aria-label="123"></a></span>
+<span id="cb36-138"><a href="#cb36-138" aria-label="124"></a><span class="in">```{r}</span></span>
+<span id="cb36-139"><a href="#cb36-139" aria-label="125"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">y =</span> reaction_time, <span class="at">x =</span> day, <span class="at">color =</span> Subject)) <span class="sc">+</span></span>
+<span id="cb36-140"><a href="#cb36-140" aria-label="126"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb36-141"><a href="#cb36-141" aria-label="127"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days of sleep restriction"</span>, <span class="at">y =</span> <span class="st">"Reaction time (ms)"</span>)</span>
+<span id="cb36-142"><a href="#cb36-142" aria-label="128"></a><span class="in">```</span></span>
+<span id="cb36-143"><a href="#cb36-143" aria-label="129"></a></span>
+<span id="cb36-144"><a href="#cb36-144" aria-label="130"></a></span>
+<span id="cb36-145"><a href="#cb36-145" aria-label="131"></a><span class="fu">### ✏️ Plot Subjects Separately</span></span>
+<span id="cb36-146"><a href="#cb36-146" aria-label="132"></a></span>
+<span id="cb36-147"><a href="#cb36-147" aria-label="133"></a>Make a line plot of reaction time by day for each subject. Put these all on separate frames (one per subject).</span>
+<span id="cb36-148"><a href="#cb36-148" aria-label="134"></a></span>
+<span id="cb36-151"><a href="#cb36-151" aria-label="135"></a><span class="in">```{r}</span></span>
+<span id="cb36-152"><a href="#cb36-152" aria-label="136"></a><span class="fu">ggplot</span>(sleep_long, <span class="fu">aes</span>(<span class="at">y =</span> reaction_time, <span class="at">x =</span> day)) <span class="sc">+</span></span>
+<span id="cb36-153"><a href="#cb36-153" aria-label="137"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb36-154"><a href="#cb36-154" aria-label="138"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Subject) <span class="sc">+</span></span>
+<span id="cb36-155"><a href="#cb36-155" aria-label="139"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days of sleep restriction"</span>, <span class="at">y =</span> <span class="st">"Reaction time (ms)"</span>)</span>
+<span id="cb36-156"><a href="#cb36-156" aria-label="140"></a><span class="in">```</span></span>
+<span id="cb36-157"><a href="#cb36-157" aria-label="141"></a></span>
+<span id="cb36-158"><a href="#cb36-158" aria-label="142"></a><span class="fu">### ✏️ Summarize Sleep Plots</span></span>
+<span id="cb36-159"><a href="#cb36-159" aria-label="143"></a></span>
+<span id="cb36-160"><a href="#cb36-160" aria-label="144"></a>Summarize what you learned from the plots. For example:</span>
+<span id="cb36-161"><a href="#cb36-161" aria-label="145"></a></span>
+<span id="cb36-162"><a href="#cb36-162" aria-label="146"></a><span class="ss">-   </span>What's the general relationship between reaction time and sleep?</span>
+<span id="cb36-163"><a href="#cb36-163" aria-label="147"></a><span class="ss">    -   </span>The more days of sleep restriction, the slower people react (reaction time goes up).</span>
+<span id="cb36-164"><a href="#cb36-164" aria-label="148"></a><span class="ss">-   </span>Is this the same for everybody? What differs?</span>
+<span id="cb36-165"><a href="#cb36-165" aria-label="149"></a><span class="ss">    -   </span>No. Most subjects get slower over time, but by different amounts -- some go up a lot (like 337), while a few barely change at all (like 335, who stays pretty flat). People also start at different baseline reaction times, and some subjects' lines bounce around a lot from day to day.</span>
+<span id="cb36-166"><a href="#cb36-166" aria-label="150"></a></span>
+<span id="cb36-167"><a href="#cb36-167" aria-label="151"></a></span>
+<span id="cb36-168"><a href="#cb36-168" aria-label="152"></a></span>
+<span id="cb36-169"><a href="#cb36-169" aria-label="153"></a><span class="fu">### ✏️ Pivot Wider</span></span>
+<span id="cb36-170"><a href="#cb36-170" aria-label="154"></a></span>
+<span id="cb36-171"><a href="#cb36-171" aria-label="155"></a>Make the data *wide* again, with each day becoming its own column.</span>
+<span id="cb36-172"><a href="#cb36-172" aria-label="156"></a></span>
+<span id="cb36-173"><a href="#cb36-173" aria-label="157"></a>Adjust the code below. What don't you like about the column labels?</span>
+<span id="cb36-174"><a href="#cb36-174" aria-label="158"></a></span>
+<span id="cb36-177"><a href="#cb36-177" aria-label="159"></a><span class="in">```{r}</span></span>
+<span id="cb36-178"><a href="#cb36-178" aria-label="160"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb36-179"><a href="#cb36-179" aria-label="161"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time) <span class="sc">|&gt;</span></span>
+<span id="cb36-180"><a href="#cb36-180" aria-label="162"></a>  <span class="fu">head</span>()</span>
+<span id="cb36-181"><a href="#cb36-181" aria-label="163"></a><span class="in">```</span></span>
+<span id="cb36-182"><a href="#cb36-182" aria-label="164"></a></span>
+<span id="cb36-183"><a href="#cb36-183" aria-label="165"></a>**Answer:** The columns are just named <span class="in">`0`</span>, <span class="in">`1`</span>, <span class="in">`2`</span>, ... Numbers as column names are confusing and annoying to use in code (you'd have to put backticks around them).</span>
+<span id="cb36-184"><a href="#cb36-184" aria-label="166"></a></span>
+<span id="cb36-185"><a href="#cb36-185" aria-label="167"></a><span class="fu">### ✏️ Name Wide Columns</span></span>
+<span id="cb36-186"><a href="#cb36-186" aria-label="168"></a></span>
+<span id="cb36-187"><a href="#cb36-187" aria-label="169"></a>Using your intuition, adjust your code from ✏️ Pivot Wider to name the reaction time columns "day_0", "day_1", etc.</span>
+<span id="cb36-188"><a href="#cb36-188" aria-label="170"></a></span>
+<span id="cb36-191"><a href="#cb36-191" aria-label="171"></a><span class="in">```{r}</span></span>
+<span id="cb36-192"><a href="#cb36-192" aria-label="172"></a>sleep_long <span class="sc">|&gt;</span></span>
+<span id="cb36-193"><a href="#cb36-193" aria-label="173"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day, <span class="at">values_from =</span> reaction_time, <span class="at">names_prefix =</span> <span class="st">"day_"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-194"><a href="#cb36-194" aria-label="174"></a>  <span class="fu">head</span>()</span>
+<span id="cb36-195"><a href="#cb36-195" aria-label="175"></a><span class="in">```</span></span>
+<span id="cb36-196"><a href="#cb36-196" aria-label="176"></a></span>
+<span id="cb36-197"><a href="#cb36-197" aria-label="177"></a></span>
+<span id="cb36-198"><a href="#cb36-198" aria-label="178"></a></span>
+<span id="cb36-199"><a href="#cb36-199" aria-label="179"></a><span class="fu">## Billboard Charts</span></span>
+<span id="cb36-200"><a href="#cb36-200" aria-label="180"></a></span>
+<span id="cb36-201"><a href="#cb36-201" aria-label="181"></a><span class="fu">### ✏️ Plot Week 2 vs Week 1</span></span>
+<span id="cb36-202"><a href="#cb36-202" aria-label="182"></a></span>
+<span id="cb36-203"><a href="#cb36-203" aria-label="183"></a>Load data on songs that hit the <span class="in">`billboard`</span> charts around the year 2000. Included for each song is the <span class="in">`artist`</span> name, <span class="in">`track`</span> name, the date it hit the charts (<span class="in">`date.entered`</span>), and <span class="in">`wk`</span>-related variables that indicate rankings in each subsequent week on the charts:</span>
+<span id="cb36-204"><a href="#cb36-204" aria-label="184"></a></span>
+<span id="cb36-207"><a href="#cb36-207" aria-label="185"></a><span class="in">```{r}</span></span>
+<span id="cb36-208"><a href="#cb36-208" aria-label="186"></a><span class="co"># Load data</span></span>
+<span id="cb36-209"><a href="#cb36-209" aria-label="187"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb36-210"><a href="#cb36-210" aria-label="188"></a><span class="fu">data</span>(<span class="st">"billboard"</span>)</span>
+<span id="cb36-211"><a href="#cb36-211" aria-label="189"></a></span>
+<span id="cb36-212"><a href="#cb36-212" aria-label="190"></a><span class="co"># Check it out</span></span>
+<span id="cb36-213"><a href="#cb36-213" aria-label="191"></a><span class="fu">head</span>(billboard)</span>
+<span id="cb36-214"><a href="#cb36-214" aria-label="192"></a><span class="in">```</span></span>
+<span id="cb36-215"><a href="#cb36-215" aria-label="193"></a></span>
+<span id="cb36-216"><a href="#cb36-216" aria-label="194"></a>In using this data, you'll need to determine if and when the data needs to be reshaped for the task at hand.</span>
+<span id="cb36-217"><a href="#cb36-217" aria-label="195"></a></span>
+<span id="cb36-218"><a href="#cb36-218" aria-label="196"></a>Construct and summarize a plot of how a song's Billboard ranking its 2nd week on the chart (y-axis) is related to its ranking the 1st week on the charts (x-axis). Add a reference line <span class="in">`geom_abline(intercept = 0, slope = 1)`</span>. Since a ranking of 1 is the top of the chart, songs *above* this line *dropped* in the rankings from the 1st to 2nd week, and songs *below* it *improved*.</span>
+<span id="cb36-219"><a href="#cb36-219" aria-label="197"></a></span>
+<span id="cb36-222"><a href="#cb36-222" aria-label="198"></a><span class="in">```{r}</span></span>
+<span id="cb36-223"><a href="#cb36-223" aria-label="199"></a><span class="co"># No reshaping needed -- wk1 and wk2 are already separate columns</span></span>
+<span id="cb36-224"><a href="#cb36-224" aria-label="200"></a><span class="fu">ggplot</span>(billboard, <span class="fu">aes</span>(<span class="at">y =</span> wk2, <span class="at">x =</span> wk1)) <span class="sc">+</span></span>
+<span id="cb36-225"><a href="#cb36-225" aria-label="201"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb36-226"><a href="#cb36-226" aria-label="202"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb36-227"><a href="#cb36-227" aria-label="203"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rank in week 1"</span>, <span class="at">y =</span> <span class="st">"Rank in week 2"</span>)</span>
+<span id="cb36-228"><a href="#cb36-228" aria-label="204"></a><span class="in">```</span></span>
+<span id="cb36-229"><a href="#cb36-229" aria-label="205"></a></span>
+<span id="cb36-230"><a href="#cb36-230" aria-label="206"></a>**Answer:** There's a strong positive relationship -- songs that start high tend to stay high. Most songs are *below* the line, meaning they improved (moved up the chart) in their second week. Only a handful of songs dropped.</span>
+<span id="cb36-231"><a href="#cb36-231" aria-label="207"></a></span>
+<span id="cb36-232"><a href="#cb36-232" aria-label="208"></a><span class="fu">### ✏️ Find Dropping Songs</span></span>
+<span id="cb36-233"><a href="#cb36-233" aria-label="209"></a></span>
+<span id="cb36-234"><a href="#cb36-234" aria-label="210"></a>Use your wrangling tools to identify *which* songs are those above the line in ✏️ Plot Week 2 vs Week 1, i.e. with rankings that got worse (a bigger number) from week 1 to week 2.</span>
+<span id="cb36-235"><a href="#cb36-235" aria-label="211"></a></span>
+<span id="cb36-238"><a href="#cb36-238" aria-label="212"></a><span class="in">```{r}</span></span>
+<span id="cb36-239"><a href="#cb36-239" aria-label="213"></a>billboard <span class="sc">|&gt;</span></span>
+<span id="cb36-240"><a href="#cb36-240" aria-label="214"></a>  <span class="fu">filter</span>(wk2 <span class="sc">&gt;</span> wk1) <span class="sc">|&gt;</span></span>
+<span id="cb36-241"><a href="#cb36-241" aria-label="215"></a>  <span class="fu">select</span>(artist, track, wk1, wk2)</span>
+<span id="cb36-242"><a href="#cb36-242" aria-label="216"></a><span class="in">```</span></span>
+<span id="cb36-243"><a href="#cb36-243" aria-label="217"></a></span>
+<span id="cb36-244"><a href="#cb36-244" aria-label="218"></a><span class="fu">### ✏️ Build `nov_1999`</span></span>
+<span id="cb36-245"><a href="#cb36-245" aria-label="219"></a></span>
+<span id="cb36-246"><a href="#cb36-246" aria-label="220"></a>Define a new dataset, <span class="in">`nov_1999`</span>, which:</span>
+<span id="cb36-247"><a href="#cb36-247" aria-label="221"></a></span>
+<span id="cb36-248"><a href="#cb36-248" aria-label="222"></a><span class="ss">-   </span>only includes data on songs that entered the Billboard charts on November 6, 1999</span>
+<span id="cb36-249"><a href="#cb36-249" aria-label="223"></a><span class="ss">-   </span>keeps all variables *except* <span class="in">`track`</span> and <span class="in">`date.entered`</span>. HINT: How can you avoid writing out all the variable names you want to keep?</span>
+<span id="cb36-250"><a href="#cb36-250" aria-label="224"></a></span>
+<span id="cb36-253"><a href="#cb36-253" aria-label="225"></a><span class="in">```{r}</span></span>
+<span id="cb36-254"><a href="#cb36-254" aria-label="226"></a><span class="co"># Define nov_1999</span></span>
+<span id="cb36-255"><a href="#cb36-255" aria-label="227"></a>nov_1999 <span class="ot">&lt;-</span> billboard <span class="sc">|&gt;</span></span>
+<span id="cb36-256"><a href="#cb36-256" aria-label="228"></a>  <span class="fu">filter</span>(date.entered <span class="sc">==</span> <span class="fu">ymd</span>(<span class="st">"1999-11-06"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb36-257"><a href="#cb36-257" aria-label="229"></a>  <span class="fu">select</span>(<span class="sc">-</span>track, <span class="sc">-</span>date.entered)</span>
+<span id="cb36-258"><a href="#cb36-258" aria-label="230"></a></span>
+<span id="cb36-259"><a href="#cb36-259" aria-label="231"></a><span class="co"># Confirm that nov_1999 has 2 rows (songs) and 77 columns</span></span>
+<span id="cb36-260"><a href="#cb36-260" aria-label="232"></a><span class="fu">dim</span>(nov_1999)</span>
+<span id="cb36-261"><a href="#cb36-261" aria-label="233"></a><span class="in">```</span></span>
+<span id="cb36-262"><a href="#cb36-262" aria-label="234"></a></span>
+<span id="cb36-263"><a href="#cb36-263" aria-label="235"></a><span class="fu">### ✏️ Plot Rankings Over Time</span></span>
+<span id="cb36-264"><a href="#cb36-264" aria-label="236"></a></span>
+<span id="cb36-265"><a href="#cb36-265" aria-label="237"></a>Create and discuss a visualization of the rankings (y-axis) over time (x-axis) for the 2 songs in <span class="in">`nov_1999`</span>. There are hints below (if you scroll), but you're encouraged to play around and use as few hints as possible.</span>
+<span id="cb36-266"><a href="#cb36-266" aria-label="238"></a></span>
+<span id="cb36-269"><a href="#cb36-269" aria-label="239"></a><span class="in">```{r}</span></span>
+<span id="cb36-270"><a href="#cb36-270" aria-label="240"></a>nov_1999 <span class="sc">|&gt;</span></span>
+<span id="cb36-271"><a href="#cb36-271" aria-label="241"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">"wk"</span>), <span class="at">names_to =</span> <span class="st">"week"</span>, <span class="at">names_prefix =</span> <span class="st">"wk"</span>, <span class="at">values_to =</span> <span class="st">"rank"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-272"><a href="#cb36-272" aria-label="242"></a>  <span class="fu">mutate</span>(<span class="at">week =</span> <span class="fu">as.numeric</span>(week)) <span class="sc">|&gt;</span></span>
+<span id="cb36-273"><a href="#cb36-273" aria-label="243"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> week, <span class="at">y =</span> rank, <span class="at">color =</span> artist)) <span class="sc">+</span></span>
+<span id="cb36-274"><a href="#cb36-274" aria-label="244"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb36-275"><a href="#cb36-275" aria-label="245"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Weeks on the chart"</span>, <span class="at">y =</span> <span class="st">"Billboard rank"</span>, <span class="at">color =</span> <span class="st">"Artist"</span>)</span>
+<span id="cb36-276"><a href="#cb36-276" aria-label="246"></a><span class="in">```</span></span>
+<span id="cb36-277"><a href="#cb36-277" aria-label="247"></a></span>
+<span id="cb36-278"><a href="#cb36-278" aria-label="248"></a>**Answer:** Both songs entered the chart in the lower ranks, climbed for a while, then dropped back down and fell off the chart after about 20 weeks (the lines stop when the data becomes NA). Note that a *lower* number is a better rank, so it might be clearer to flip the y-axis with <span class="in">`scale_y_reverse()`</span>.</span>
+<span id="cb36-279"><a href="#cb36-279" aria-label="249"></a></span>
+<span id="cb36-280"><a href="#cb36-280" aria-label="250"></a>Hints:</span>
+<span id="cb36-281"><a href="#cb36-281" aria-label="251"></a></span>
+<span id="cb36-282"><a href="#cb36-282" aria-label="252"></a><span class="ss">-   </span>Should you first pivot wider or longer?</span>
+<span id="cb36-283"><a href="#cb36-283" aria-label="253"></a><span class="ss">-   </span>Once you pivot, the week number is turned into a character variable. How can you change it to a number?</span>
+<span id="cb36-284"><a href="#cb36-284" aria-label="254"></a></span>
+<span id="cb36-285"><a href="#cb36-285" aria-label="255"></a></span>
+<span id="cb36-286"><a href="#cb36-286" aria-label="256"></a></span>
+<span id="cb36-287"><a href="#cb36-287" aria-label="257"></a><span class="fu">## Daily Show</span></span>
+<span id="cb36-288"><a href="#cb36-288" aria-label="258"></a></span>
+<span id="cb36-289"><a href="#cb36-289" aria-label="259"></a><span class="fu">### ✏️ Find Top 15 Guests</span></span>
+<span id="cb36-290"><a href="#cb36-290" aria-label="260"></a></span>
+<span id="cb36-291"><a href="#cb36-291" aria-label="261"></a>The data associated with <span class="co">[</span><span class="ot">this article</span><span class="co">](https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/)</span> is available in the <span class="in">`fivethirtyeight`</span> package, and is loaded into <span class="in">`daily`</span> below. It includes a list of every guest to ever appear on Jon Stewart's The Daily Show, a "late-night talk and satirical news" program (per Wikipedia). Check out the dataset and note that when multiple people appeared together, each person receives their own line:</span>
+<span id="cb36-292"><a href="#cb36-292" aria-label="262"></a></span>
+<span id="cb36-295"><a href="#cb36-295" aria-label="263"></a><span class="in">```{r}</span></span>
+<span id="cb36-296"><a href="#cb36-296" aria-label="264"></a><span class="fu">library</span>(fivethirtyeight)</span>
+<span id="cb36-297"><a href="#cb36-297" aria-label="265"></a><span class="fu">data</span>(<span class="st">"daily_show_guests"</span>)</span>
+<span id="cb36-298"><a href="#cb36-298" aria-label="266"></a>daily <span class="ot">&lt;-</span> daily_show_guests</span>
+<span id="cb36-299"><a href="#cb36-299" aria-label="267"></a><span class="in">```</span></span>
+<span id="cb36-300"><a href="#cb36-300" aria-label="268"></a></span>
+<span id="cb36-301"><a href="#cb36-301" aria-label="269"></a>In analyzing this data, you'll need to determine if and when the data needs to be reshaped.</span>
+<span id="cb36-302"><a href="#cb36-302" aria-label="270"></a></span>
+<span id="cb36-303"><a href="#cb36-303" aria-label="271"></a>Identify the 15 guests that appeared the most. (This isn't a very diverse guest list!)</span>
+<span id="cb36-304"><a href="#cb36-304" aria-label="272"></a></span>
+<span id="cb36-307"><a href="#cb36-307" aria-label="273"></a><span class="in">```{r}</span></span>
+<span id="cb36-308"><a href="#cb36-308" aria-label="274"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb36-309"><a href="#cb36-309" aria-label="275"></a>  <span class="fu">count</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb36-310"><a href="#cb36-310" aria-label="276"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb36-311"><a href="#cb36-311" aria-label="277"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span>
+<span id="cb36-312"><a href="#cb36-312" aria-label="278"></a><span class="in">```</span></span>
+<span id="cb36-313"><a href="#cb36-313" aria-label="279"></a></span>
+<span id="cb36-314"><a href="#cb36-314" aria-label="280"></a><span class="fu">### ✏️ Build Appearances Table</span></span>
+<span id="cb36-315"><a href="#cb36-315" aria-label="281"></a></span>
+<span id="cb36-316"><a href="#cb36-316" aria-label="282"></a>CHALLENGE: Create the following data set containing 19 columns:</span>
+<span id="cb36-317"><a href="#cb36-317" aria-label="283"></a></span>
+<span id="cb36-318"><a href="#cb36-318" aria-label="284"></a><span class="ss">-   </span>The first column should have the 15 guests with the highest number of total appearances on the show, listed in descending order of number of appearances.</span>
+<span id="cb36-319"><a href="#cb36-319" aria-label="285"></a><span class="ss">-   </span>17 columns should show the number of appearances of the corresponding guest in each year from 1999 to 2015 (one per column).</span>
+<span id="cb36-320"><a href="#cb36-320" aria-label="286"></a><span class="ss">-   </span>Another column should show the total number of appearances for the corresponding guest over the entire duration of the show.</span>
+<span id="cb36-321"><a href="#cb36-321" aria-label="287"></a></span>
+<span id="cb36-322"><a href="#cb36-322" aria-label="288"></a>There are hints below (if you scroll), but you're encouraged to play around and use as few hints as possible.</span>
+<span id="cb36-323"><a href="#cb36-323" aria-label="289"></a></span>
+<span id="cb36-326"><a href="#cb36-326" aria-label="290"></a><span class="in">```{r}</span></span>
+<span id="cb36-327"><a href="#cb36-327" aria-label="291"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb36-328"><a href="#cb36-328" aria-label="292"></a>  <span class="fu">count</span>(year, raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb36-329"><a href="#cb36-329" aria-label="293"></a>  <span class="fu">group_by</span>(raw_guest_list) <span class="sc">|&gt;</span></span>
+<span id="cb36-330"><a href="#cb36-330" aria-label="294"></a>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb36-331"><a href="#cb36-331" aria-label="295"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb36-332"><a href="#cb36-332" aria-label="296"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb36-333"><a href="#cb36-333" aria-label="297"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total)) <span class="sc">|&gt;</span></span>
+<span id="cb36-334"><a href="#cb36-334" aria-label="298"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span>
+<span id="cb36-335"><a href="#cb36-335" aria-label="299"></a><span class="in">```</span></span>
+<span id="cb36-336"><a href="#cb36-336" aria-label="300"></a></span>
+<span id="cb36-337"><a href="#cb36-337" aria-label="301"></a>This puts <span class="in">`total`</span> as the 2nd column. To match the layout exactly, I could add <span class="in">`relocate(total, .after = last_col())`</span>.</span>
+<span id="cb36-338"><a href="#cb36-338" aria-label="302"></a></span>
+<span id="cb36-339"><a href="#cb36-339" aria-label="303"></a>HINTS: There are lots of ways to do this. You don't necessarily need all of these hints.</span>
+<span id="cb36-340"><a href="#cb36-340" aria-label="304"></a></span>
+<span id="cb36-341"><a href="#cb36-341" aria-label="305"></a><span class="ss">-   </span>First obtain the number of times a guest appears each year.</span>
+<span id="cb36-342"><a href="#cb36-342" aria-label="306"></a><span class="ss">-   </span>Add a new column which includes the total number of times a guest appears across all years.</span>
+<span id="cb36-343"><a href="#cb36-343" aria-label="307"></a><span class="ss">-   </span>Pivot (longer or wider?). When you do, use <span class="in">`values_fill = 0`</span> to replace NA values with 0.</span>
+<span id="cb36-344"><a href="#cb36-344" aria-label="308"></a><span class="ss">-   </span>Arrange, then keep the top 15.</span>
+<span id="cb36-345"><a href="#cb36-345" aria-label="309"></a></span>
+<span id="cb36-346"><a href="#cb36-346" aria-label="310"></a><span class="fu">### ✏️ Recreate Article Figure</span></span>
+<span id="cb36-347"><a href="#cb36-347" aria-label="311"></a></span>
+<span id="cb36-348"><a href="#cb36-348" aria-label="312"></a>Let's recreate the first figure from <span class="co">[</span><span class="ot">the article</span><span class="co">](https://fivethirtyeight.com/datalab/every-guest-jon-stewart-ever-had-on-the-daily-show/)</span>. This groups all guests into 3 broader occupational categories. However, our current data has 18 categories:</span>
+<span id="cb36-349"><a href="#cb36-349" aria-label="313"></a></span>
+<span id="cb36-352"><a href="#cb36-352" aria-label="314"></a><span class="in">```{r}</span></span>
+<span id="cb36-353"><a href="#cb36-353" aria-label="315"></a>daily <span class="sc">|&gt;</span></span>
+<span id="cb36-354"><a href="#cb36-354" aria-label="316"></a>  <span class="fu">count</span>(group)</span>
+<span id="cb36-355"><a href="#cb36-355" aria-label="317"></a><span class="in">```</span></span>
+<span id="cb36-356"><a href="#cb36-356" aria-label="318"></a></span>
+<span id="cb36-357"><a href="#cb36-357" aria-label="319"></a>Let's define a new dataset that includes a new variable, <span class="in">`broad_group`</span>, that buckets these 18 categories into the 3 bigger ones used in the article. And get rid of any rows missing information on <span class="in">`broad_group`</span>. You'll learn the code soon! For now, just run this chunk:</span>
+<span id="cb36-358"><a href="#cb36-358" aria-label="320"></a></span>
+<span id="cb36-361"><a href="#cb36-361" aria-label="321"></a><span class="in">```{r}</span></span>
+<span id="cb36-362"><a href="#cb36-362" aria-label="322"></a>plot_data <span class="ot">&lt;-</span> daily <span class="sc">|&gt;</span></span>
+<span id="cb36-363"><a href="#cb36-363" aria-label="323"></a>  <span class="fu">mutate</span>(<span class="at">broad_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb36-364"><a href="#cb36-364" aria-label="324"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Acting"</span>, <span class="st">"Athletics"</span>, <span class="st">"Comedy"</span>, <span class="st">"Musician"</span>) <span class="sc">~</span> <span class="st">"Acting, Comedy &amp; Music"</span>,</span>
+<span id="cb36-365"><a href="#cb36-365" aria-label="325"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Media"</span>, <span class="st">"media"</span>, <span class="st">"Science"</span>, <span class="st">"Academic"</span>, <span class="st">"Consultant"</span>, <span class="st">"Clergy"</span>) <span class="sc">~</span> <span class="st">"Media"</span>,</span>
+<span id="cb36-366"><a href="#cb36-366" aria-label="326"></a>    group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Politician"</span>, <span class="st">"Political Aide"</span>, <span class="st">"Government"</span>, <span class="st">"Military"</span>, <span class="st">"Business"</span>, <span class="st">"Advocacy"</span>) <span class="sc">~</span> <span class="st">"Government and Politics"</span>,</span>
+<span id="cb36-367"><a href="#cb36-367" aria-label="327"></a>    <span class="at">.default =</span> <span class="cn">NA</span></span>
+<span id="cb36-368"><a href="#cb36-368" aria-label="328"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb36-369"><a href="#cb36-369" aria-label="329"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(broad_group))</span>
+<span id="cb36-370"><a href="#cb36-370" aria-label="330"></a><span class="in">```</span></span>
+<span id="cb36-371"><a href="#cb36-371" aria-label="331"></a></span>
+<span id="cb36-372"><a href="#cb36-372" aria-label="332"></a>Now, using the <span class="in">`broad_group`</span> variable in <span class="in">`plot_data`</span>, recreate the graphic from the article, with three different lines showing the fraction of guests in each group over time. Note: You'll have to wrangle the data first.</span>
+<span id="cb36-373"><a href="#cb36-373" aria-label="333"></a></span>
+<span id="cb36-376"><a href="#cb36-376" aria-label="334"></a><span class="in">```{r}</span></span>
+<span id="cb36-377"><a href="#cb36-377" aria-label="335"></a>plot_data <span class="sc">|&gt;</span></span>
+<span id="cb36-378"><a href="#cb36-378" aria-label="336"></a>  <span class="fu">count</span>(year, broad_group) <span class="sc">|&gt;</span></span>
+<span id="cb36-379"><a href="#cb36-379" aria-label="337"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb36-380"><a href="#cb36-380" aria-label="338"></a>  <span class="fu">mutate</span>(<span class="at">fraction =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb36-381"><a href="#cb36-381" aria-label="339"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb36-382"><a href="#cb36-382" aria-label="340"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> fraction, <span class="at">color =</span> broad_group)) <span class="sc">+</span></span>
+<span id="cb36-383"><a href="#cb36-383" aria-label="341"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb36-384"><a href="#cb36-384" aria-label="342"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb36-385"><a href="#cb36-385" aria-label="343"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Share of guests"</span>, <span class="at">color =</span> <span class="st">"Occupation"</span>,</span>
+<span id="cb36-386"><a href="#cb36-386" aria-label="344"></a>         <span class="at">title =</span> <span class="st">"Who got to be on The Daily Show?"</span>)</span>
+<span id="cb36-387"><a href="#cb36-387" aria-label="345"></a><span class="in">```</span></span>
+<span id="cb36-388"><a href="#cb36-388" aria-label="346"></a></span>
+<span id="cb36-389"><a href="#cb36-389" aria-label="347"></a>In 1999 the guests were mostly actors, comedians, and musicians (around 90%), but that share dropped over time as more media and political guests appeared. By the end, the three groups were much closer together.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

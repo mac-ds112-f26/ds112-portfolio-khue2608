@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Data Import – COMP/STAT212 Portfolio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../extra/extra-sample1.html" rel="next">
+<link href="../ica/13-strings.html" rel="prev">
+<script src="../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-de8aaa27514dfd90d9ba9eb637b40272.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5246efa9620190a983835250993f6ee0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-de8aaa27514dfd90d9ba9eb637b40272.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"implied",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"en"
+  });
+});
+</script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="stylesheet" href="../style/custom.css">
+</head>
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ica/quarto-demo.html">In-Class Activities</a></li><li class="breadcrumb-item"><a href="../ica/15-data-import.html"><span class="chapter-title">Data Import</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Khue Le</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Personal Viz Journey</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pvj/pvj-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Personal Visualization Journey</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">TidyTuesday</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tt/2025-07-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TidyTuesday Sample 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tt/2025-07-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">TidyTuesday Sample 2</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Pre-Class Learnings</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pcl/pcl.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pre-Class Learning Summaries</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">In-Class Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/quarto-demo.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">My first Quarto document</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/ica-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ICA Sample 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/03-univariate-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Univariate Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/04-bivariate-viz-exercises.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Bivariate Viz — Exercises</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/05-multivariate-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Multivariate Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/06-spatial-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Spatial Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/07-effective-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Effective Viz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/08-wrangling-verbs.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Wrangle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/09-dates.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Dates</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/10-reshaping-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reshape</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/11-joining-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Join</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/12-factors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Factors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/13-strings.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Strings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/15-data-import.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Data Import</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Extras</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../extra/extra-sample1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Extra Sample 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../extra/extra-sample2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Extra Sample 2</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+<li>
+<a href="#import-data" id="toc-import-data" class="nav-link active" data-scroll-target="#import-data">Import Data</a>
+  <ul class="collapse">
+<li><a href="#download-data" id="toc-download-data" class="nav-link" data-scroll-target="#download-data">✏️ Download Data</a></li>
+  <li><a href="#record-data-source" id="toc-record-data-source" class="nav-link" data-scroll-target="#record-data-source">✏️ Record Data Source</a></li>
+  <li><a href="#use-absolute-path" id="toc-use-absolute-path" class="nav-link" data-scroll-target="#use-absolute-path">✏️ Use Absolute Path</a></li>
+  <li><a href="#check-working-directory" id="toc-check-working-directory" class="nav-link" data-scroll-target="#check-working-directory">✏️ Check Working Directory</a></li>
+  <li><a href="#use-relative-path" id="toc-use-relative-path" class="nav-link" data-scroll-target="#use-relative-path">✏️ Use Relative Path</a></li>
+  <li><a href="#import-subset-optional" id="toc-import-subset-optional" class="nav-link" data-scroll-target="#import-subset-optional">✏️ Import Subset (Optional)</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#check-clean" id="toc-check-clean" class="nav-link" data-scroll-target="#check-clean">Check &amp; Clean</a>
+  <ul class="collapse">
+<li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data">✏️ View Data</a></li>
+  <li><a href="#summarize-variables" id="toc-summarize-variables" class="nav-link" data-scroll-target="#summarize-variables">✏️ Summarize Variables</a></li>
+  <li><a href="#inspect-color" id="toc-inspect-color" class="nav-link" data-scroll-target="#inspect-color">✏️ Inspect <code>color</code></a></li>
+  <li><a href="#explain-code-based-cleaning" id="toc-explain-code-based-cleaning" class="nav-link" data-scroll-target="#explain-code-based-cleaning">✏️ Explain Code-Based Cleaning</a></li>
+  <li><a href="#recode-with-factors" id="toc-recode-with-factors" class="nav-link" data-scroll-target="#recode-with-factors">✏️ Recode with Factors</a></li>
+  <li><a href="#recode-with-strings" id="toc-recode-with-strings" class="nav-link" data-scroll-target="#recode-with-strings">✏️ Recode with Strings</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#missing-data" id="toc-missing-data" class="nav-link" data-scroll-target="#missing-data">Missing Data</a>
+  <ul class="collapse">
+<li><a href="#count-missing-values" id="toc-count-missing-values" class="nav-link" data-scroll-target="#count-missing-values">✏️ Count Missing Values</a></li>
+  <li><a href="#explain-missingness" id="toc-explain-missingness" class="nav-link" data-scroll-target="#explain-missingness">✏️ Explain Missingness</a></li>
+  <li><a href="#find-missing-likes" id="toc-find-missing-likes" class="nav-link" data-scroll-target="#find-missing-likes">✏️ Find Missing Likes</a></li>
+  <li><a href="#average-duration" id="toc-average-duration" class="nav-link" data-scroll-target="#average-duration">✏️ Average Duration</a></li>
+  <li><a href="#try-drop_na" id="toc-try-drop_na" class="nav-link" data-scroll-target="#try-drop_na">✏️ Try <code>drop_na()</code></a></li>
+  <li><a href="#keep-complete-cases" id="toc-keep-complete-cases" class="nav-link" data-scroll-target="#keep-complete-cases">✏️ Keep Complete Cases</a></li>
+  <li><a href="#replace-nas" id="toc-replace-nas" class="nav-link" data-scroll-target="#replace-nas">✏️ Replace NAs</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#project-data" id="toc-project-data" class="nav-link" data-scroll-target="#project-data">Project Data</a>
+  <ul class="collapse">
+<li><a href="#explore-new-data-for-projects" id="toc-explore-new-data-for-projects" class="nav-link" data-scroll-target="#explore-new-data-for-projects">✏️ Explore New Data for Projects</a></li>
+  </ul>
+</li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../ica/quarto-demo.html">In-Class Activities</a></li><li class="breadcrumb-item"><a href="../ica/15-data-import.html"><span class="chapter-title">Data Import</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Data Import</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="import-data" class="level2"><h2 class="anchored" data-anchor-id="import-data">Import Data</h2>
+<p>Suppose our goal is to work with data on movie reviews, and that we’ve already gone through the work to find a dataset. Let’s work with it!</p>
+<section id="download-data" class="level3"><h3 class="anchored" data-anchor-id="download-data">✏️ Download Data</h3>
+<p>On your laptop:</p>
+<ul>
+<li>Download the “imdb_5000_messy.csv” file linked at the bottom of the Table of Contents</li>
+<li>Move it to the <em>data</em> folder in your portfolio repository</li>
+</ul></section><section id="record-data-source" class="level3"><h3 class="anchored" data-anchor-id="record-data-source">✏️ Record Data Source</h3>
+<p>Hot tip: After saving your data file, it’s important to record appropriate citations and info in either a new qmd (eg: “imdb_5000_messy_README.qmd”) or in the qmd where you’ll analyze the data. These citations should include:</p>
+<ul>
+<li>the data <em>source</em>, i.e.&nbsp;where you <em>found</em> the data</li>
+<li>the data <em>creator</em>, i.e.&nbsp;who / what group <em>collected</em> the original data</li>
+<li>possibly a data <em>codebook</em>, i.e.&nbsp;descriptions of the data variables</li>
+</ul>
+<p>To this end, check out where we originally got our IMDB data:</p>
+<p><a href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata" class="uri">https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata</a></p>
+<p>After visiting that website, take some quick notes here on the data <em>source</em> and <em>creator</em>.</p>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>
+<strong>Source:</strong> Kaggle, “TMDB 5000 Movie Dataset” (https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata), posted by The Movie Database (TMDb) account on Kaggle.</li>
+<li>
+<strong>Creator:</strong> Originally the “IMDB 5000 Movie Dataset” scraped from IMDB by a Kaggle user; Kaggle later replaced it with a version built from The Movie Database (TMDb) API after IMDB asked for it to be taken down.</li>
+<li>
+<strong>Codebook:</strong> Variable descriptions are on the Kaggle page. Our class version is a “messy” copy with 5043 movies and 28 variables (plus a row-number column).</li>
+</ul>
+<p><em>(Double-check the creator details on the Kaggle page.)</em></p>
+</section><section id="use-absolute-path" class="level3"><h3 class="anchored" data-anchor-id="use-absolute-path">✏️ Use Absolute Path</h3>
+<p>Now that we have a local copy of our data file, let’s get it into RStudio! Remember that this process depends on 2 things: the file <em>type</em> and <em>location</em>. Since our file <em>type</em> is a csv, we can import it using <code>read_csv()</code>. But we have to supply the file <em>location</em> through a file path. To this end, we can either use an <strong>absolute file path</strong> or a <strong>relative file path</strong>.</p>
+<p>An absolute file path describes the location of a file starting from the root or home directory. How we refer to the user root directory depends upon your machine:</p>
+<ul>
+<li>On a Mac: <code>~</code>
+</li>
+<li>On Windows: typically <code>C:/Users/&lt;your username&gt;</code>
+</li>
+</ul>
+<p>Then the complete file path to the IMDB data file in the data folder, depending on your machine and where you created your portfolio project, can be:</p>
+<ul>
+<li>On a Mac: <code>~/Desktop/portfolio/assets/imdb_5000_messy.csv</code>
+</li>
+<li>On Windows: <code>C:/Users/&lt;your username&gt;/Desktop/portfolio/assets/imdb_5000_messy.csv</code>
+</li>
+</ul>
+<p>NOTE: Windows normally writes paths with backslashes (<code>\</code>), but a single <code>\</code> has a special meaning inside R strings. In R, use forward slashes (<code>/</code>) or double backslashes (<code>\\</code>) instead.</p>
+<p>Putting this together, use <code>read_csv()</code> with the appropriate absolute file path to import your data into RStudio. Save this as <code>imdb_messy</code>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>imdb_messy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"~/GitHub/ds112-portfolio-khue2608/assets/imdb_5000_messy.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section><section id="check-working-directory" class="level3"><h3 class="anchored" data-anchor-id="check-working-directory">✏️ Check Working Directory</h3>
+<p>Absolute file paths can get really long, depending upon our number of sub-folders, and they should not be used when sharing code with others. Instead, <strong>relative file paths</strong> should be used. A <strong>relative file path</strong> describes the location of a file from the current “working directory”, i.e.&nbsp;where RStudio would currently look for on your computer. Check what your working directory is <em>inside this qmd</em>:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># This should be the folder where you stored this qmd!</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] "C:/Users/lemin/OneDrive/Documents/GitHub/ds112-portfolio-khue2608/ica"</code></pre>
+</div>
+</div>
+<p>Next, check what the working directory is for the <em>console</em> by typing <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> in the <em>console</em>. This is probably different, meaning that the relative file paths that will work in your qmd won’t work in the console! You can either exclusively work inside your qmd, or change the working directory in your console, by navigating to the following in the upper toolbar: <strong>Session → Set Working Directory → To Source File Location</strong>.</p>
+<p><strong>Answer:</strong> Inside the qmd, the working directory is the <code>ica</code> folder where this file lives. In the console it was the main portfolio project folder, so they’re different.</p>
+</section><section id="use-relative-path" class="level3"><h3 class="anchored" data-anchor-id="use-relative-path">✏️ Use Relative Path</h3>
+<p>As a good practice, we created a <code>data</code> folder and saved our data file (<code>imdb_5000_messy.csv</code>) into it.</p>
+<p>Since our .qmd analysis and .csv data live in the same project, we don’t have to write out <em>absolute file paths</em> that go all the way to the root directory. We can use <em>relative file paths</em> that start from where our code file exists to where the data file exists. On both Mac and Windows, this is:</p>
+<p><strong>NOTE</strong>: <code>..</code> means go up one level in the file hierarchy, ie, go to the parent folder/directory.</p>
+<p>Putting this together, use <code>read_csv()</code> with the appropriate relative file path to import your data into RStudio. Save this as <code>imdb_temp</code> (<code>temp</code> for “temporary”). Convince yourself that this worked, i.e.&nbsp;you get the same dataset as <code>imdb_messy</code>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../assets/imdb_5000_messy.csv"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a><span class="co"># Same dataset?</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="fu">dim</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 5043   29</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="fu">dim</span>(imdb_messy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 5043   29</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">all.equal</span>(imdb_temp, imdb_messy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="File Paths">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>File Paths
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Absolute file paths should be used when referring to files hosted on the web, eg, <code>https://mac-stat.github.io/data/kiva_partners2.csv</code>. In all other instances, relative file paths should be used.</p>
+</div>
+</div>
+</section><section id="import-subset-optional" class="level3"><h3 class="anchored" data-anchor-id="import-subset-optional">✏️ Import Subset (Optional)</h3>
+<p>Sometimes, we don’t want to import the <em>entire</em> dataset. For example, we might want to…</p>
+<ul>
+<li>skip some rows, eg, if they’re just “filler”</li>
+<li>only import the <em>first</em> “n” rows, eg, if the dataset is really large</li>
+<li>only import a <em>random</em> subset of “n” rows, eg, if the dataset is really large</li>
+</ul>
+<p>The “data import cheat sheet” at the top of this qmd, or Google, are handy resources here. As one example…</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># Try importing only the first 5 rows</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="fu">read_csv</span>(<span class="st">"../assets/imdb_5000_messy.csv"</span>, <span class="at">n_max =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 29
+   ...1 color director_name     num_critic_for_reviews duration
+  &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;                              &lt;dbl&gt;    &lt;dbl&gt;
+1     1 Color James Cameron                        723      178
+2     2 Color Gore Verbinski                       302      169
+3     3 Color Sam Mendes                           602      148
+4     4 Color Christopher Nolan                    813      164
+5     5 &lt;NA&gt;  Doug Walker                           NA       NA
+# ℹ 24 more variables: director_facebook_likes &lt;dbl&gt;,
+#   actor_3_facebook_likes &lt;dbl&gt;, actor_2_name &lt;chr&gt;,
+#   actor_1_facebook_likes &lt;dbl&gt;, gross &lt;dbl&gt;, genres &lt;chr&gt;,
+#   actor_1_name &lt;chr&gt;, movie_title &lt;chr&gt;, num_voted_users &lt;dbl&gt;,
+#   cast_total_facebook_likes &lt;dbl&gt;, actor_3_name &lt;chr&gt;,
+#   facenumber_in_poster &lt;dbl&gt;, plot_keywords &lt;chr&gt;, movie_imdb_link &lt;chr&gt;,
+#   num_user_for_reviews &lt;dbl&gt;, language &lt;chr&gt;, country &lt;chr&gt;, …</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="co"># Skip the first 10 data rows (keep the header by reading names first)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="fu">read_csv</span>(<span class="st">"../assets/imdb_5000_messy.csv"</span>, <span class="at">skip =</span> <span class="dv">11</span>, <span class="at">col_names =</span> <span class="fu">names</span>(imdb_messy), <span class="at">n_max =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 29
+   ...1 color director_name  num_critic_for_reviews duration
+  &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;                           &lt;dbl&gt;    &lt;dbl&gt;
+1    11 Color Zack Snyder                       673      183
+2    12 Color Bryan Singer                      434      169
+3    13 Color Marc Forster                      403      106
+4    14 Color Gore Verbinski                    313      151
+5    15 Color Gore Verbinski                    450      150
+# ℹ 24 more variables: director_facebook_likes &lt;dbl&gt;,
+#   actor_3_facebook_likes &lt;dbl&gt;, actor_2_name &lt;chr&gt;,
+#   actor_1_facebook_likes &lt;dbl&gt;, gross &lt;dbl&gt;, genres &lt;chr&gt;,
+#   actor_1_name &lt;chr&gt;, movie_title &lt;chr&gt;, num_voted_users &lt;dbl&gt;,
+#   cast_total_facebook_likes &lt;dbl&gt;, actor_3_name &lt;chr&gt;,
+#   facenumber_in_poster &lt;dbl&gt;, plot_keywords &lt;chr&gt;, movie_imdb_link &lt;chr&gt;,
+#   num_user_for_reviews &lt;dbl&gt;, language &lt;chr&gt;, country &lt;chr&gt;, …</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Commenting/Uncommenting Code">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Commenting/Uncommenting Code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>To comment/uncomment several lines of code at once, highlight them then click <kbd>ctrl/cmd+shift+c</kbd>.</p>
+</div>
+</div>
+</section></section><section id="check-clean" class="level2"><h2 class="anchored" data-anchor-id="check-clean">Check &amp; Clean</h2>
+<section id="view-data" class="level3"><h3 class="anchored" data-anchor-id="view-data">✏️ View Data</h3>
+<p>After importing new data into RStudio, you MUST do some quick checks of the data. Here are two first steps that are especially useful.</p>
+<p>Open <code>imdb_messy</code> in the spreadsheet-like viewer by typing <code>View(imdb_messy)</code> in the console. Sort this “spreadsheet” by different variables by clicking on the arrows next to the variable names. Do you notice anything unexpected?</p>
+<p><strong>Answer:</strong> There’s an extra first column (<code>...1</code>) that’s just row numbers. The <code>color</code> column has the same categories written different ways (Color, COLOR, color, Black and White, B&amp;W). Lots of columns have missing values (NA), especially <code>gross</code> and <code>budget</code>. Some budgets are huge because they’re in other currencies (not dollars), and some movie titles have a weird extra character at the end.</p>
+</section><section id="summarize-variables" class="level3"><h3 class="anchored" data-anchor-id="summarize-variables">✏️ Summarize Variables</h3>
+<p>Do a quick <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> of each variable in the dataset. <em>One</em> way to do this is below:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="sc">|&gt;</span>  <span class="co"># convert characters to factors in order to summarize</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>  <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>      ...1                  color               director_name 
+ Min.   :   1   B&amp;W            :  10   Steven Spielberg:  26  
+ 1st Qu.:1262   Black and White: 199   Woody Allen     :  22  
+ Median :2522   color          :  30   Clint Eastwood  :  20  
+ Mean   :2522   Color          :4755   Martin Scorsese :  20  
+ 3rd Qu.:3782   COLOR          :  30   Ridley Scott    :  17  
+ Max.   :5043   NAs            :  19   (Other)         :4834  
+                                       NAs             : 104  
+ num_critic_for_reviews    duration     director_facebook_likes
+ Min.   :  1.0          Min.   :  7.0   Min.   :    0.0        
+ 1st Qu.: 50.0          1st Qu.: 93.0   1st Qu.:    7.0        
+ Median :110.0          Median :103.0   Median :   49.0        
+ Mean   :140.2          Mean   :107.2   Mean   :  686.5        
+ 3rd Qu.:195.0          3rd Qu.:118.0   3rd Qu.:  194.5        
+ Max.   :813.0          Max.   :511.0   Max.   :23000.0        
+ NAs    :50             NAs    :15      NAs    :104            
+ actor_3_facebook_likes          actor_2_name  actor_1_facebook_likes
+ Min.   :    0.0        Morgan Freeman :  20   Min.   :     0        
+ 1st Qu.:  133.0        Charlize Theron:  15   1st Qu.:   614        
+ Median :  371.5        Brad Pitt      :  14   Median :   988        
+ Mean   :  645.0        James Franco   :  11   Mean   :  6560        
+ 3rd Qu.:  636.0        Meryl Streep   :  11   3rd Qu.: 11000        
+ Max.   :23000.0        (Other)        :4959   Max.   :640000        
+ NAs    :23             NAs            :  13   NAs    :7             
+     gross                            genres             actor_1_name 
+ Min.   :      162   Drama               : 236   Robert De Niro:  49  
+ 1st Qu.:  5340988   Comedy              : 209   Johnny Depp   :  41  
+ Median : 25517500   Comedy|Drama        : 191   Nicolas Cage  :  33  
+ Mean   : 48468408   Comedy|Drama|Romance: 187   J.K. Simmons  :  31  
+ 3rd Qu.: 62309438   Comedy|Romance      : 158   Bruce Willis  :  30  
+ Max.   :760505847   Drama|Romance       : 152   (Other)       :4852  
+ NAs    :884         (Other)             :3910   NAs           :   7  
+                    movie_title   num_voted_users   cast_total_facebook_likes
+ Ben-Hur&nbsp;                 :   3   Min.   :      5   Min.   :     0           
+ Halloween&nbsp;               :   3   1st Qu.:   8594   1st Qu.:  1411           
+ Home&nbsp;                    :   3   Median :  34359   Median :  3090           
+ King Kong&nbsp;               :   3   Mean   :  83668   Mean   :  9699           
+ Pan&nbsp;                     :   3   3rd Qu.:  96309   3rd Qu.: 13756           
+ The Fast and the Furious&nbsp;:   3   Max.   :1689764   Max.   :656730           
+ (Other)                  :5025                                              
+         actor_3_name  facenumber_in_poster
+ Ben Mendelsohn:   8   Min.   : 0.000      
+ John Heard    :   8   1st Qu.: 0.000      
+ Steve Coogan  :   8   Median : 1.000      
+ Anne Hathaway :   7   Mean   : 1.371      
+ Jon Gries     :   7   3rd Qu.: 2.000      
+ (Other)       :4982   Max.   :43.000      
+ NAs           :  23   NAs    :13          
+                                                                           plot_keywords 
+ based on novel                                                                   :   4  
+ 1940s|child hero|fantasy world|orphan|reference to peter pan                     :   3  
+ alien friendship|alien invasion|australia|flying car|mother daughter relationship:   3  
+ animal name in title|ape abducts a woman|gorilla|island|king kong                :   3  
+ assistant|experiment|frankenstein|medical student|scientist                      :   3  
+ (Other)                                                                          :4874  
+ NAs                                                                              : 153  
+                                             movie_imdb_link
+ http://www.imdb.com/title/tt0077651/?ref_=fn_tt_tt_1:   3  
+ http://www.imdb.com/title/tt0232500/?ref_=fn_tt_tt_1:   3  
+ http://www.imdb.com/title/tt0360717/?ref_=fn_tt_tt_1:   3  
+ http://www.imdb.com/title/tt1976009/?ref_=fn_tt_tt_1:   3  
+ http://www.imdb.com/title/tt2224026/?ref_=fn_tt_tt_1:   3  
+ http://www.imdb.com/title/tt2638144/?ref_=fn_tt_tt_1:   3  
+ (Other)                                             :5025  
+ num_user_for_reviews     language       country       content_rating
+ Min.   :   1.0       English :4704   USA    :3807   R        :2118  
+ 1st Qu.:  65.0       French  :  73   UK     : 448   PG-13    :1461  
+ Median : 156.0       Spanish :  40   France : 154   PG       : 701  
+ Mean   : 272.8       Hindi   :  28   Canada : 126   Not Rated: 116  
+ 3rd Qu.: 326.0       Mandarin:  26   Germany:  97   G        : 112  
+ Max.   :5060.0       (Other) : 160   (Other): 406   (Other)  : 232  
+ NAs    :21           NAs     :  12   NAs    :   5   NAs      : 303  
+     budget            title_year   actor_2_facebook_likes   imdb_score   
+ Min.   :2.180e+02   Min.   :1916   Min.   :     0         Min.   :1.600  
+ 1st Qu.:6.000e+06   1st Qu.:1999   1st Qu.:   281         1st Qu.:5.800  
+ Median :2.000e+07   Median :2005   Median :   595         Median :6.600  
+ Mean   :3.975e+07   Mean   :2002   Mean   :  1652         Mean   :6.442  
+ 3rd Qu.:4.500e+07   3rd Qu.:2011   3rd Qu.:   918         3rd Qu.:7.200  
+ Max.   :1.222e+10   Max.   :2016   Max.   :137000         Max.   :9.500  
+ NAs    :492         NAs    :108    NAs    :13                            
+  aspect_ratio   movie_facebook_likes
+ Min.   : 1.18   Min.   :     0      
+ 1st Qu.: 1.85   1st Qu.:     0      
+ Median : 2.35   Median :   166      
+ Mean   : 2.22   Mean   :  7526      
+ 3rd Qu.: 2.35   3rd Qu.:  3000      
+ Max.   :16.00   Max.   :349000      
+ NAs    :329                         </code></pre>
+</div>
+</div>
+<p>Follow-up:</p>
+<ul>
+<li>What type of info is provided on quantitative variables?
+<ul>
+<li>Min, 1st quartile, median, mean, 3rd quartile, max, and the number of NA’s.</li>
+</ul>
+</li>
+<li>What type of info is provided on categorical variables?
+<ul>
+<li>Counts for the most common categories (and “(Other)” for the rest), plus NA’s.</li>
+</ul>
+</li>
+<li>What stands out to you in these summaries? Is there anything you’d need to clean before using this data?
+<ul>
+<li>The <code>color</code> categories need to be combined. Many variables have NAs (e.g.&nbsp;<code>gross</code> has 884 and <code>budget</code> has 492). Some numbers look extreme (like huge budgets for foreign films, and <code>title_year</code> being stored as a number). The <code>...1</code> column is useless and could be dropped.</li>
+</ul>
+</li>
+</ul></section><section id="inspect-color" class="level3"><h3 class="anchored" data-anchor-id="inspect-color">✏️ Inspect <code>color</code>
+</h3>
+<p>If you didn’t already in ✏️ Summarize Variables, check out the <code>color</code> variable in the <code>imdb_messy</code> dataset.</p>
+<ul>
+<li>What’s goofy about this / what do we need to fix?</li>
+<li>More specifically, what different categories does the <code>color</code> variable take, and how many movies fall into each of these categories?</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 2
+  color               n
+  &lt;chr&gt;           &lt;int&gt;
+1 B&amp;W                10
+2 Black and White   199
+3 COLOR              30
+4 Color            4755
+5 color              30
+6 &lt;NA&gt;               19</code></pre>
+</div>
+</div>
+<p><strong>Answer:</strong> There are really only 2 categories (color vs black and white), but they’re spelled 5 different ways: “Color” (4755), “COLOR” (30), “color” (30), “Black and White” (199), “B&amp;W” (10), plus 19 NAs. We need to combine them into just 2 categories.</p>
+</section><section id="explain-code-based-cleaning" class="level3"><h3 class="anchored" data-anchor-id="explain-code-based-cleaning">✏️ Explain Code-Based Cleaning</h3>
+<p>When working with categorical variables like <code>color</code>, the categories must be “clean”, i.e.&nbsp;consistent and in the correct format. Let’s make that happen.</p>
+<p>We <em>could</em> open the .csv file in, say, Excel or Google sheets, clean up the <code>color</code> variable, save a clean copy, and then reimport that into RStudio. BUT that would be the wrong thing to do. Why is it important to use R code, which we then save inside this qmd, to clean our data?</p>
+<p><strong>Answer:</strong> Reproducibility. If we clean with code, anyone (including future me) can see exactly what was changed and rerun it on the original data. If we clean by hand in Excel, there’s no record of what we did, it’s easy to make mistakes we can’t track, and we’d have to redo it all by hand if the data gets updated.</p>
+</section><section id="recode-with-factors" class="level3"><h3 class="anchored" data-anchor-id="recode-with-factors">✏️ Recode with Factors</h3>
+<p>Let’s use R code to change the <code>color</code> variable so that it appropriately combines the various categories into only 2: <code>Color</code> and <code>Black_White</code>. We’ve learned a couple sets of string-related tools that could be handy here. First, starting with the <code>imdb_messy</code> data, change the <code>color</code> variable using one of the functions we learned in the <strong>Factors</strong> lesson.</p>
+<p><code>fct_relevel()</code>, <code>fct_recode()</code>, <code>fct_reorder()</code></p>
+<p>Store your results in <code>imdb_temp</code> (don’t overwrite <code>imdb_messy</code>). To check your work, print out a <code>count()</code> table of the <code>color</code> variable in <code>imdb_temp</code>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-label="3"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-label="4"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-label="5"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-label="6"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-label="7"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-label="8"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-label="9"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  color           n
+  &lt;fct&gt;       &lt;int&gt;
+1 Black_White   209
+2 Color        4815
+3 &lt;NA&gt;           19</code></pre>
+</div>
+</div>
+<p>Now there are 4815 Color, 209 Black_White, and 19 NA.</p>
+</section><section id="recode-with-strings" class="level3"><h3 class="anchored" data-anchor-id="recode-with-strings">✏️ Recode with Strings</h3>
+<p>Repeat ✏️ Recode with Factors using one of our string functions from the <strong>Strings</strong> lesson:</p>
+<p><code>str_replace()</code>, <code>str_replace_all()</code>, <code>str_to_lower()</code>, <code>str_sub()</code>, <code>str_length()</code>, <code>str_detect()</code></p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_to_lower</span>(color)) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"black and white"</span>, <span class="st">"Black_White"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"b&amp;w"</span>, <span class="st">"Black_White"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"color"</span>, <span class="st">"Color"</span>))</span>
+<span id="cb20-6"><a href="#cb20-6" aria-label="6"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-label="7"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-label="8"></a>  <span class="fu">count</span>(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  color           n
+  &lt;chr&gt;       &lt;int&gt;
+1 Black_White   209
+2 Color        4815
+3 &lt;NA&gt;           19</code></pre>
+</div>
+</div>
+</section></section><section id="missing-data" class="level2"><h2 class="anchored" data-anchor-id="missing-data">Missing Data</h2>
+<section id="count-missing-values" class="level3"><h3 class="anchored" data-anchor-id="count-missing-values">✏️ Count Missing Values</h3>
+<p>Throughout these exercises, you’ve probably noticed that there’s a bunch of missing data. This is encoded as <code>NA</code> (not available) in R. There are a few questions to address about missing data:</p>
+<ul>
+<li>
+<em>How many</em> values are missing data? What’s the volume of the missingness?</li>
+<li>
+<em>Why</em> are some values missing?</li>
+<li>
+<em>What</em> should we do about the missing values?</li>
+</ul>
+<p>Let’s consider the first 2 questions in this exercise.</p>
+<p>As a first step, let’s simply understand the <em>volume</em> of NAs. Specifically:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="co"># Count the total number of rows in imdb_messy</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a><span class="fu">nrow</span>(imdb_messy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 5043</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a><span class="co"># Then count the number of NAs in each column</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(imdb_messy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>                     ...1                     color             director_name 
+                        0                        19                       104 
+   num_critic_for_reviews                  duration   director_facebook_likes 
+                       50                        15                       104 
+   actor_3_facebook_likes              actor_2_name    actor_1_facebook_likes 
+                       23                        13                         7 
+                    gross                    genres              actor_1_name 
+                      884                         0                         7 
+              movie_title           num_voted_users cast_total_facebook_likes 
+                        0                         0                         0 
+             actor_3_name      facenumber_in_poster             plot_keywords 
+                       23                        13                       153 
+          movie_imdb_link      num_user_for_reviews                  language 
+                        0                        21                        12 
+                  country            content_rating                    budget 
+                        5                       303                       492 
+               title_year    actor_2_facebook_likes                imdb_score 
+                      108                        13                         0 
+             aspect_ratio      movie_facebook_likes 
+                      329                         0 </code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a><span class="co"># Then count the number of NAs in a specific column</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-label="2"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-label="3"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  `sum(is.na(actor_1_facebook_likes))`
+                                 &lt;int&gt;
+1                                    7</code></pre>
+</div>
+</div>
+<p>5043 movies total. <code>gross</code> (884 NAs) and <code>budget</code> (492) have the most missing, then <code>aspect_ratio</code> (329) and <code>content_rating</code> (303). <code>actor_1_facebook_likes</code> has 7 NAs.</p>
+</section><section id="explain-missingness" class="level3"><h3 class="anchored" data-anchor-id="explain-missingness">✏️ Explain Missingness</h3>
+<p>As a second step, let’s think about <em>why</em> some values are missing. Study the individual observations with NAs carefully. Why do you think they are missing? Are certain films more likely to have more NAs than others?</p>
+<p><strong>Answer:</strong> The missing values aren’t random. Older, foreign, smaller/independent films, and documentaries tend to have more NAs – for example they might not have had a big US release (so no <code>gross</code>), never reported a <code>budget</code>, or never got an official <code>content_rating</code>. Movies with no actors (documentaries) are missing the actor columns. Very old movies are more likely to be missing Facebook likes info.</p>
+</section><section id="find-missing-likes" class="level3"><h3 class="anchored" data-anchor-id="find-missing-likes">✏️ Find Missing Likes</h3>
+<p>Consider a more specific example. Obtain a dataset of movies that are missing data on <code>actor_1_facebook_likes</code>. Then explain why you think there are NAs. HINT: <code>is.na(___)</code></p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-label="2"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-label="3"></a>  <span class="fu">select</span>(movie_title, actor_1_name, genres)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 7 × 3
+  movie_title              actor_1_name genres            
+  &lt;chr&gt;                    &lt;chr&gt;        &lt;chr&gt;             
+1 Pink Ribbons, Inc.&nbsp;      &lt;NA&gt;         Documentary       
+2 Sex with Strangers&nbsp;      &lt;NA&gt;         Documentary|Drama 
+3 The Harvest/La Cosecha&nbsp;  &lt;NA&gt;         Documentary       
+4 Ayurveda: Art of Being&nbsp;  &lt;NA&gt;         Documentary       
+5 The Brain That Sings&nbsp;    &lt;NA&gt;         Documentary|Family
+6 The Blood of My Brother&nbsp; &lt;NA&gt;         Documentary|War   
+7 Counting&nbsp;                &lt;NA&gt;         Documentary       </code></pre>
+</div>
+</div>
+<p><strong>Answer:</strong> All 7 are documentaries (e.g.&nbsp;<em>Pink Ribbons, Inc.</em>, <em>Counting</em>), and they’re also missing <code>actor_1_name</code>. They don’t have actors, so there’s nobody to have Facebook likes.</p>
+</section><section id="average-duration" class="level3"><h3 class="anchored" data-anchor-id="average-duration">✏️ Average Duration</h3>
+<p>Next, let’s think about what to <em>do</em> about the missing values. There is no perfect or universal approach here. Rather, we must think carefully about…</p>
+<ul>
+<li>Why the values are missing?</li>
+<li>What we want to do with our data?</li>
+<li>What is the impact of removing or replacing missing data on our work / conclusions?</li>
+</ul>
+<p>Calculate the average duration of a film. THINK: How can we deal with the NA’s?</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-label="2"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(duration, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  `mean(duration, na.rm = TRUE)`
+                           &lt;dbl&gt;
+1                           107.</code></pre>
+</div>
+</div>
+<p>The average duration is about 107 minutes.</p>
+<p>Follow-up:</p>
+<p>How are the NAs dealt with here? Did we have to create and save a new dataset in order to do this analysis?</p>
+<p><strong>Answer:</strong> <code>na.rm = TRUE</code> just ignores the 15 movies with no duration when calculating the mean. We didn’t have to make or save a new dataset.</p>
+</section><section id="try-drop_na" class="level3"><h3 class="anchored" data-anchor-id="try-drop_na">✏️ Try <code>drop_na()</code>
+</h3>
+<p>Try out the <code>drop_na()</code> function:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(imdb_messy)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-label="2"></a><span class="fu">nrow</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 3756</code></pre>
+</div>
+</div>
+<p>Follow-up questions:</p>
+<ul>
+<li>What did <code>drop_na()</code> do? How many data points are left?
+<ul>
+<li>It removed every movie that had an NA in <em>any</em> column. Only 3755 of the 5043 movies are left (we lost about a quarter of the data).</li>
+</ul>
+</li>
+<li>In what situations might this function be a good idea?
+<ul>
+<li>When we really need complete info on every variable, or when only a tiny number of rows have NAs.</li>
+</ul>
+</li>
+<li>In what situations might this function be a bad idea?
+<ul>
+<li>Most of the time – like here, where we’d throw away over 1,000 movies even if they have all the info we actually need. It could also bias our results, since the dropped movies are mostly older/foreign/indie films.</li>
+</ul>
+</li>
+</ul></section><section id="keep-complete-cases" class="level3"><h3 class="anchored" data-anchor-id="keep-complete-cases">✏️ Keep Complete Cases</h3>
+<p><code>drop_na()</code> removes data points that have <em>any</em> NA values, even if we don’t care about the variable(s) for which data is missing. This can result in losing a lot of data points that <em>do</em> have data on the variables we actually care about! For example, suppose we only want to explore the relationship between film <code>duration</code> and whether it’s in <code>color</code>. Check out a plot:</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-label="1"></a><span class="fu">ggplot</span>(imdb_messy, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-label="2"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="15-data-import_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Follow-up:</p>
+<ul>
+<li>Create a new dataset with <em>only</em> and <em>all</em> movies that have complete info on <code>duration</code> and <code>color</code>. HINT: You could use <code>!is.na(___)</code> or <code>drop_na()</code> (differently than above)</li>
+<li>Use this new dataset to create a new and improved plot.</li>
+<li>How many movies remain in your new dataset? Hence why this is better than using the dataset from ✏️ Try <code>drop_na()</code>?</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-label="2"></a>  <span class="fu">drop_na</span>(duration, color) <span class="sc">|&gt;</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
+<span id="cb35-4"><a href="#cb35-4" aria-label="4"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
+<span id="cb35-5"><a href="#cb35-5" aria-label="5"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-label="6"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-label="7"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>))</span>
+<span id="cb35-8"><a href="#cb35-8" aria-label="8"></a></span>
+<span id="cb35-9"><a href="#cb35-9" aria-label="9"></a><span class="fu">nrow</span>(imdb_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 5010</code></pre>
+</div>
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-label="1"></a><span class="fu">ggplot</span>(imdb_temp, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-label="2"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Duration (minutes)"</span>, <span class="at">fill =</span> <span class="st">"Color"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="15-data-import_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Answer:</strong> 5010 movies remain, compared to 3755 with plain <code>drop_na()</code>. We only dropped movies missing the 2 variables we actually use, so we keep way more data. (I also cleaned up the color categories so there are only 2 groups in the plot.) Black and white movies tend to be a little longer and more spread out than color movies.</p>
+</section><section id="replace-nas" class="level3"><h3 class="anchored" data-anchor-id="replace-nas">✏️ Replace NAs</h3>
+<p>In some cases, missing data is more <em>non</em>-data than <em>unknown</em> data. For example, the films with NAs for <code>actor_1_facebook_likes</code> actually have <em>0</em> Facebook likes–they don’t even have actors! In these cases, we can <em>replace</em> the NAs with a 0. Use the <code>replace_na()</code> function to create a new dataset (<code>imdb_temp</code>) that replaces the NAs in <code>actor_1_facebook_likes</code> with 0. You’ll have to check out the help file for this function.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-label="1"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">actor_1_facebook_likes =</span> <span class="fu">replace_na</span>(actor_1_facebook_likes, <span class="dv">0</span>))</span>
+<span id="cb38-3"><a href="#cb38-3" aria-label="3"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-label="4"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-label="5"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  `sum(is.na(actor_1_facebook_likes))`
+                                 &lt;int&gt;
+1                                    0</code></pre>
+</div>
+</div>
+</section></section><section id="project-data" class="level2"><h2 class="anchored" data-anchor-id="project-data">Project Data</h2>
+<section id="explore-new-data-for-projects" class="level3"><h3 class="anchored" data-anchor-id="explore-new-data-for-projects">✏️ Explore New Data for Projects</h3>
+<p>Let’s practice the above ideas while also planting some seeds for the course project. Each group will pick and analyze their own dataset. The people you’re sitting with today aren’t necessarily your project groups! BUT do some brainstorming together:</p>
+<ul>
+<li><p>Share with each other: What are some personal hobbies or passions or things you’ve been thinking about or things you’d like to learn more about? Don’t think too hard about this! Just share what’s at the top of mind today.</p></li>
+<li><p>Each individual: Find a dataset online that’s related to one of the topics you shared in the above prompt.</p></li>
+<li><p>Discuss what data you found with your group!</p></li>
+<li><p>Load the data into RStudio, perform some basic checks, and perform some preliminary cleaning, as necessary.</p></li>
+</ul>
+<p><em>(Add your own dataset here – this one is personal to you/your group.)</em></p>
+
+
+<!-- -->
+
+</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
+      <a href="../ica/13-strings.html" class="pagination-link" aria-label="Strings">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Strings</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../extra/extra-sample1.html" class="pagination-link" aria-label="Extra Sample 1">
+        <span class="nav-page-text"><span class="chapter-title">Extra Sample 1</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb40-1"><a href="#cb40-1" aria-label="1"></a><span class="co">---</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Data Import"</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-label="3"></a><span class="co"># generated by activities/create_ica_files.R</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-label="4"></a><span class="co">---</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-label="5"></a></span>
+<span id="cb40-6"><a href="#cb40-6" aria-label="6"></a><span class="fu">## Import Data</span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-label="7"></a></span>
+<span id="cb40-8"><a href="#cb40-8" aria-label="8"></a>Suppose our goal is to work with data on movie reviews, and that we've already gone through the work to find a dataset. Let's work with it!</span>
+<span id="cb40-9"><a href="#cb40-9" aria-label="9"></a></span>
+<span id="cb40-10"><a href="#cb40-10" aria-label="10"></a><span class="fu">### ✏️ Download Data</span></span>
+<span id="cb40-11"><a href="#cb40-11" aria-label="11"></a></span>
+<span id="cb40-12"><a href="#cb40-12" aria-label="12"></a>On your laptop:</span>
+<span id="cb40-13"><a href="#cb40-13" aria-label="13"></a></span>
+<span id="cb40-14"><a href="#cb40-14" aria-label="14"></a><span class="ss">-   </span>Download the "imdb_5000_messy.csv" file linked at the bottom of the Table of Contents</span>
+<span id="cb40-15"><a href="#cb40-15" aria-label="15"></a><span class="ss">-   </span>Move it to the *data* folder in your portfolio repository</span>
+<span id="cb40-16"><a href="#cb40-16" aria-label="16"></a></span>
+<span id="cb40-17"><a href="#cb40-17" aria-label="17"></a><span class="fu">### ✏️ Record Data Source</span></span>
+<span id="cb40-18"><a href="#cb40-18" aria-label="18"></a></span>
+<span id="cb40-19"><a href="#cb40-19" aria-label="19"></a>Hot tip: After saving your data file, it's important to record appropriate citations and info in either a new qmd (eg: "imdb_5000_messy_README.qmd") or in the qmd where you'll analyze the data. These citations should include:</span>
+<span id="cb40-20"><a href="#cb40-20" aria-label="20"></a></span>
+<span id="cb40-21"><a href="#cb40-21" aria-label="21"></a><span class="ss">-   </span>the data *source*, i.e. where you *found* the data</span>
+<span id="cb40-22"><a href="#cb40-22" aria-label="22"></a><span class="ss">-   </span>the data *creator*, i.e. who / what group *collected* the original data</span>
+<span id="cb40-23"><a href="#cb40-23" aria-label="23"></a><span class="ss">-   </span>possibly a data *codebook*, i.e. descriptions of the data variables</span>
+<span id="cb40-24"><a href="#cb40-24" aria-label="24"></a></span>
+<span id="cb40-25"><a href="#cb40-25" aria-label="25"></a>To this end, check out where we originally got our IMDB data:</span>
+<span id="cb40-26"><a href="#cb40-26" aria-label="26"></a></span>
+<span id="cb40-27"><a href="#cb40-27" aria-label="27"></a><span class="ot">&lt;https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata&gt;</span></span>
+<span id="cb40-28"><a href="#cb40-28" aria-label="28"></a></span>
+<span id="cb40-29"><a href="#cb40-29" aria-label="29"></a>After visiting that website, take some quick notes here on the data *source* and *creator*.</span>
+<span id="cb40-30"><a href="#cb40-30" aria-label="30"></a></span>
+<span id="cb40-31"><a href="#cb40-31" aria-label="31"></a>**Notes:**</span>
+<span id="cb40-32"><a href="#cb40-32" aria-label="32"></a></span>
+<span id="cb40-33"><a href="#cb40-33" aria-label="33"></a><span class="ss">-   </span>**Source:** Kaggle, "TMDB 5000 Movie Dataset" (https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata), posted by The Movie Database (TMDb) account on Kaggle.</span>
+<span id="cb40-34"><a href="#cb40-34" aria-label="34"></a><span class="ss">-   </span>**Creator:** Originally the "IMDB 5000 Movie Dataset" scraped from IMDB by a Kaggle user; Kaggle later replaced it with a version built from The Movie Database (TMDb) API after IMDB asked for it to be taken down.</span>
+<span id="cb40-35"><a href="#cb40-35" aria-label="35"></a><span class="ss">-   </span>**Codebook:** Variable descriptions are on the Kaggle page. Our class version is a "messy" copy with 5043 movies and 28 variables (plus a row-number column).</span>
+<span id="cb40-36"><a href="#cb40-36" aria-label="36"></a></span>
+<span id="cb40-37"><a href="#cb40-37" aria-label="37"></a>*(Double-check the creator details on the Kaggle page.)*</span>
+<span id="cb40-38"><a href="#cb40-38" aria-label="38"></a></span>
+<span id="cb40-39"><a href="#cb40-39" aria-label="39"></a></span>
+<span id="cb40-40"><a href="#cb40-40" aria-label="40"></a><span class="fu">### ✏️ Use Absolute Path</span></span>
+<span id="cb40-41"><a href="#cb40-41" aria-label="41"></a></span>
+<span id="cb40-42"><a href="#cb40-42" aria-label="42"></a>Now that we have a local copy of our data file, let's get it into RStudio! Remember that this process depends on 2 things: the file *type* and *location*. Since our file *type* is a csv, we can import it using `read_csv()`. But we have to supply the file *location* through a file path. To this end, we can either use an **absolute file path** or a **relative file path**.</span>
+<span id="cb40-43"><a href="#cb40-43" aria-label="43"></a></span>
+<span id="cb40-44"><a href="#cb40-44" aria-label="44"></a>An absolute file path describes the location of a file starting from the root or home directory. How we refer to the user root directory depends upon your machine:</span>
+<span id="cb40-45"><a href="#cb40-45" aria-label="45"></a></span>
+<span id="cb40-46"><a href="#cb40-46" aria-label="46"></a><span class="ss">-   </span>On a Mac: <span class="in">`~`</span></span>
+<span id="cb40-47"><a href="#cb40-47" aria-label="47"></a><span class="ss">-   </span>On Windows: typically <span class="in">`C:/Users/&lt;your username&gt;`</span></span>
+<span id="cb40-48"><a href="#cb40-48" aria-label="48"></a></span>
+<span id="cb40-49"><a href="#cb40-49" aria-label="49"></a>Then the complete file path to the IMDB data file in the data folder, depending on your machine and where you created your portfolio project, can be:</span>
+<span id="cb40-50"><a href="#cb40-50" aria-label="50"></a></span>
+<span id="cb40-51"><a href="#cb40-51" aria-label="51"></a><span class="ss">-   </span>On a Mac: <span class="in">`~/Desktop/portfolio/assets/imdb_5000_messy.csv`</span></span>
+<span id="cb40-52"><a href="#cb40-52" aria-label="52"></a><span class="ss">-   </span>On Windows: <span class="in">`C:/Users/&lt;your username&gt;/Desktop/portfolio/assets/imdb_5000_messy.csv`</span></span>
+<span id="cb40-53"><a href="#cb40-53" aria-label="53"></a></span>
+<span id="cb40-54"><a href="#cb40-54" aria-label="54"></a>NOTE: Windows normally writes paths with backslashes (<span class="in">`\`</span>), but a single <span class="in">`\`</span> has a special meaning inside R strings. In R, use forward slashes (<span class="in">`/`</span>) or double backslashes (<span class="in">`\\`</span>) instead.</span>
+<span id="cb40-55"><a href="#cb40-55" aria-label="55"></a></span>
+<span id="cb40-56"><a href="#cb40-56" aria-label="56"></a>Putting this together, use <span class="in">`read_csv()`</span> with the appropriate absolute file path to import your data into RStudio. Save this as <span class="in">`imdb_messy`</span>.</span>
+<span id="cb40-57"><a href="#cb40-57" aria-label="57"></a></span>
+<span id="cb40-60"><a href="#cb40-60" aria-label="58"></a><span class="in">```{r}</span></span>
+<span id="cb40-61"><a href="#cb40-61" aria-label="59"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb40-62"><a href="#cb40-62" aria-label="60"></a>imdb_messy <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"~/GitHub/ds112-portfolio-khue2608/assets/imdb_5000_messy.csv"</span>)</span>
+<span id="cb40-63"><a href="#cb40-63" aria-label="61"></a><span class="in">```</span></span>
+<span id="cb40-64"><a href="#cb40-64" aria-label="62"></a></span>
+<span id="cb40-65"><a href="#cb40-65" aria-label="63"></a><span class="fu">### ✏️ Check Working Directory</span></span>
+<span id="cb40-66"><a href="#cb40-66" aria-label="64"></a></span>
+<span id="cb40-67"><a href="#cb40-67" aria-label="65"></a>Absolute file paths can get really long, depending upon our number of sub-folders, and they should not be used when sharing code with others. Instead, **relative file paths** should be used.  A **relative file path** describes the location of a file from the current "working directory", i.e. where RStudio would currently look for on your computer. Check what your working directory is *inside this qmd*:</span>
+<span id="cb40-68"><a href="#cb40-68" aria-label="66"></a></span>
+<span id="cb40-71"><a href="#cb40-71" aria-label="67"></a><span class="in">```{r}</span></span>
+<span id="cb40-72"><a href="#cb40-72" aria-label="68"></a><span class="co"># This should be the folder where you stored this qmd!</span></span>
+<span id="cb40-73"><a href="#cb40-73" aria-label="69"></a><span class="fu">getwd</span>()</span>
+<span id="cb40-74"><a href="#cb40-74" aria-label="70"></a><span class="in">```</span></span>
+<span id="cb40-75"><a href="#cb40-75" aria-label="71"></a></span>
+<span id="cb40-76"><a href="#cb40-76" aria-label="72"></a>Next, check what the working directory is for the *console* by typing `getwd()` in the *console*. This is probably different, meaning that the relative file paths that will work in your qmd won't work in the console! You can either exclusively work inside your qmd, or change the working directory in your console, by navigating to the following in the upper toolbar: **Session → Set Working Directory → To Source File Location**.</span>
+<span id="cb40-77"><a href="#cb40-77" aria-label="73"></a></span>
+<span id="cb40-78"><a href="#cb40-78" aria-label="74"></a>**Answer:** Inside the qmd, the working directory is the <span class="in">`ica`</span> folder where this file lives. In the console it was the main portfolio project folder, so they're different.</span>
+<span id="cb40-79"><a href="#cb40-79" aria-label="75"></a></span>
+<span id="cb40-80"><a href="#cb40-80" aria-label="76"></a><span class="fu">### ✏️ Use Relative Path</span></span>
+<span id="cb40-81"><a href="#cb40-81" aria-label="77"></a></span>
+<span id="cb40-82"><a href="#cb40-82" aria-label="78"></a>As a good practice, we created a <span class="in">`data`</span> folder and saved our data file (<span class="in">`imdb_5000_messy.csv`</span>) into it.</span>
+<span id="cb40-83"><a href="#cb40-83" aria-label="79"></a></span>
+<span id="cb40-84"><a href="#cb40-84" aria-label="80"></a>Since our .qmd analysis and .csv data live in the same project, we don't have to write out *absolute file paths* that go all the way to the root directory. We can use *relative file paths* that start from where our code file exists to where the data file exists. On both Mac and Windows, this is:</span>
+<span id="cb40-85"><a href="#cb40-85" aria-label="81"></a></span>
+<span id="cb40-86"><a href="#cb40-86" aria-label="82"></a></span>
+<span id="cb40-87"><a href="#cb40-87" aria-label="83"></a>**NOTE**: <span class="in">`..`</span> means go up one level in the file hierarchy, ie, go to the parent folder/directory.</span>
+<span id="cb40-88"><a href="#cb40-88" aria-label="84"></a></span>
+<span id="cb40-89"><a href="#cb40-89" aria-label="85"></a>Putting this together, use <span class="in">`read_csv()`</span> with the appropriate relative file path to import your data into RStudio. Save this as <span class="in">`imdb_temp`</span> (<span class="in">`temp`</span> for "temporary"). Convince yourself that this worked, i.e. you get the same dataset as <span class="in">`imdb_messy`</span>.</span>
+<span id="cb40-90"><a href="#cb40-90" aria-label="86"></a></span>
+<span id="cb40-93"><a href="#cb40-93" aria-label="87"></a><span class="in">```{r}</span></span>
+<span id="cb40-94"><a href="#cb40-94" aria-label="88"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"../assets/imdb_5000_messy.csv"</span>)</span>
+<span id="cb40-95"><a href="#cb40-95" aria-label="89"></a></span>
+<span id="cb40-96"><a href="#cb40-96" aria-label="90"></a><span class="co"># Same dataset?</span></span>
+<span id="cb40-97"><a href="#cb40-97" aria-label="91"></a><span class="fu">dim</span>(imdb_temp)</span>
+<span id="cb40-98"><a href="#cb40-98" aria-label="92"></a><span class="fu">dim</span>(imdb_messy)</span>
+<span id="cb40-99"><a href="#cb40-99" aria-label="93"></a><span class="fu">all.equal</span>(imdb_temp, imdb_messy)</span>
+<span id="cb40-100"><a href="#cb40-100" aria-label="94"></a><span class="in">```</span></span>
+<span id="cb40-101"><a href="#cb40-101" aria-label="95"></a></span>
+<span id="cb40-102"><a href="#cb40-102" aria-label="96"></a>::: {.callout-tip title="File Paths"}</span>
+<span id="cb40-103"><a href="#cb40-103" aria-label="97"></a>Absolute file paths should be used when referring to files hosted on the web, eg, <span class="in">`https://mac-stat.github.io/data/kiva_partners2.csv`</span>.  In all other instances, relative file paths should be used.</span>
+<span id="cb40-104"><a href="#cb40-104" aria-label="98"></a>:::</span>
+<span id="cb40-105"><a href="#cb40-105" aria-label="99"></a></span>
+<span id="cb40-106"><a href="#cb40-106" aria-label="100"></a><span class="fu">### ✏️ Import Subset (Optional)</span></span>
+<span id="cb40-107"><a href="#cb40-107" aria-label="101"></a></span>
+<span id="cb40-108"><a href="#cb40-108" aria-label="102"></a>Sometimes, we don't want to import the *entire* dataset. For example, we might want to...</span>
+<span id="cb40-109"><a href="#cb40-109" aria-label="103"></a></span>
+<span id="cb40-110"><a href="#cb40-110" aria-label="104"></a><span class="ss">-   </span>skip some rows, eg, if they're just "filler"</span>
+<span id="cb40-111"><a href="#cb40-111" aria-label="105"></a><span class="ss">-   </span>only import the *first* "n" rows, eg, if the dataset is really large</span>
+<span id="cb40-112"><a href="#cb40-112" aria-label="106"></a><span class="ss">-   </span>only import a *random* subset of "n" rows, eg, if the dataset is really large</span>
+<span id="cb40-113"><a href="#cb40-113" aria-label="107"></a></span>
+<span id="cb40-114"><a href="#cb40-114" aria-label="108"></a>The "data import cheat sheet" at the top of this qmd, or Google, are handy resources here. As one example...</span>
+<span id="cb40-115"><a href="#cb40-115" aria-label="109"></a></span>
+<span id="cb40-118"><a href="#cb40-118" aria-label="110"></a><span class="in">```{r}</span></span>
+<span id="cb40-119"><a href="#cb40-119" aria-label="111"></a><span class="co"># Try importing only the first 5 rows</span></span>
+<span id="cb40-120"><a href="#cb40-120" aria-label="112"></a><span class="fu">read_csv</span>(<span class="st">"../assets/imdb_5000_messy.csv"</span>, <span class="at">n_max =</span> <span class="dv">5</span>)</span>
+<span id="cb40-121"><a href="#cb40-121" aria-label="113"></a></span>
+<span id="cb40-122"><a href="#cb40-122" aria-label="114"></a><span class="co"># Skip the first 10 data rows (keep the header by reading names first)</span></span>
+<span id="cb40-123"><a href="#cb40-123" aria-label="115"></a><span class="fu">read_csv</span>(<span class="st">"../assets/imdb_5000_messy.csv"</span>, <span class="at">skip =</span> <span class="dv">11</span>, <span class="at">col_names =</span> <span class="fu">names</span>(imdb_messy), <span class="at">n_max =</span> <span class="dv">5</span>)</span>
+<span id="cb40-124"><a href="#cb40-124" aria-label="116"></a><span class="in">```</span></span>
+<span id="cb40-125"><a href="#cb40-125" aria-label="117"></a></span>
+<span id="cb40-126"><a href="#cb40-126" aria-label="118"></a>::: {.callout-tip title="Commenting/Uncommenting Code"}</span>
+<span id="cb40-127"><a href="#cb40-127" aria-label="119"></a>To comment/uncomment several lines of code at once, highlight them then click <span class="dt">&lt;</span><span class="kw">kbd</span><span class="dt">&gt;</span>ctrl/cmd+shift+c<span class="dt">&lt;/</span><span class="kw">kbd</span><span class="dt">&gt;</span>.</span>
+<span id="cb40-128"><a href="#cb40-128" aria-label="120"></a>:::</span>
+<span id="cb40-129"><a href="#cb40-129" aria-label="121"></a></span>
+<span id="cb40-130"><a href="#cb40-130" aria-label="122"></a></span>
+<span id="cb40-131"><a href="#cb40-131" aria-label="123"></a><span class="fu">## Check &amp; Clean</span></span>
+<span id="cb40-132"><a href="#cb40-132" aria-label="124"></a></span>
+<span id="cb40-133"><a href="#cb40-133" aria-label="125"></a><span class="fu">### ✏️ View Data</span></span>
+<span id="cb40-134"><a href="#cb40-134" aria-label="126"></a></span>
+<span id="cb40-135"><a href="#cb40-135" aria-label="127"></a>After importing new data into RStudio, you MUST do some quick checks of the data. Here are two first steps that are especially useful.</span>
+<span id="cb40-136"><a href="#cb40-136" aria-label="128"></a></span>
+<span id="cb40-137"><a href="#cb40-137" aria-label="129"></a>Open <span class="in">`imdb_messy`</span> in the spreadsheet-like viewer by typing <span class="in">`View(imdb_messy)`</span> in the console. Sort this "spreadsheet" by different variables by clicking on the arrows next to the variable names. Do you notice anything unexpected?</span>
+<span id="cb40-138"><a href="#cb40-138" aria-label="130"></a></span>
+<span id="cb40-139"><a href="#cb40-139" aria-label="131"></a>**Answer:** There's an extra first column (<span class="in">`...1`</span>) that's just row numbers. The <span class="in">`color`</span> column has the same categories written different ways (Color, COLOR, color, Black and White, B&amp;W). Lots of columns have missing values (NA), especially <span class="in">`gross`</span> and <span class="in">`budget`</span>. Some budgets are huge because they're in other currencies (not dollars), and some movie titles have a weird extra character at the end.</span>
+<span id="cb40-140"><a href="#cb40-140" aria-label="132"></a></span>
+<span id="cb40-141"><a href="#cb40-141" aria-label="133"></a><span class="fu">### ✏️ Summarize Variables</span></span>
+<span id="cb40-142"><a href="#cb40-142" aria-label="134"></a></span>
+<span id="cb40-143"><a href="#cb40-143" aria-label="135"></a>Do a quick <span class="in">`summary()`</span> of each variable in the dataset. *One* way to do this is below:</span>
+<span id="cb40-144"><a href="#cb40-144" aria-label="136"></a></span>
+<span id="cb40-147"><a href="#cb40-147" aria-label="137"></a><span class="in">```{r}</span></span>
+<span id="cb40-148"><a href="#cb40-148" aria-label="138"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-149"><a href="#cb40-149" aria-label="139"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="sc">|&gt;</span>  <span class="co"># convert characters to factors in order to summarize</span></span>
+<span id="cb40-150"><a href="#cb40-150" aria-label="140"></a>  <span class="fu">summary</span>()</span>
+<span id="cb40-151"><a href="#cb40-151" aria-label="141"></a><span class="in">```</span></span>
+<span id="cb40-152"><a href="#cb40-152" aria-label="142"></a></span>
+<span id="cb40-153"><a href="#cb40-153" aria-label="143"></a>Follow-up:</span>
+<span id="cb40-154"><a href="#cb40-154" aria-label="144"></a></span>
+<span id="cb40-155"><a href="#cb40-155" aria-label="145"></a><span class="ss">-   </span>What type of info is provided on quantitative variables?</span>
+<span id="cb40-156"><a href="#cb40-156" aria-label="146"></a><span class="ss">    -   </span>Min, 1st quartile, median, mean, 3rd quartile, max, and the number of NA's.</span>
+<span id="cb40-157"><a href="#cb40-157" aria-label="147"></a><span class="ss">-   </span>What type of info is provided on categorical variables?</span>
+<span id="cb40-158"><a href="#cb40-158" aria-label="148"></a><span class="ss">    -   </span>Counts for the most common categories (and "(Other)" for the rest), plus NA's.</span>
+<span id="cb40-159"><a href="#cb40-159" aria-label="149"></a><span class="ss">-   </span>What stands out to you in these summaries? Is there anything you'd need to clean before using this data?</span>
+<span id="cb40-160"><a href="#cb40-160" aria-label="150"></a><span class="ss">    -   </span>The <span class="in">`color`</span> categories need to be combined. Many variables have NAs (e.g. <span class="in">`gross`</span> has 884 and <span class="in">`budget`</span> has 492). Some numbers look extreme (like huge budgets for foreign films, and <span class="in">`title_year`</span> being stored as a number). The <span class="in">`...1`</span> column is useless and could be dropped.</span>
+<span id="cb40-161"><a href="#cb40-161" aria-label="151"></a></span>
+<span id="cb40-162"><a href="#cb40-162" aria-label="152"></a></span>
+<span id="cb40-163"><a href="#cb40-163" aria-label="153"></a></span>
+<span id="cb40-164"><a href="#cb40-164" aria-label="154"></a><span class="fu">### ✏️ Inspect `color`</span></span>
+<span id="cb40-165"><a href="#cb40-165" aria-label="155"></a></span>
+<span id="cb40-166"><a href="#cb40-166" aria-label="156"></a>If you didn't already in ✏️ Summarize Variables, check out the <span class="in">`color`</span> variable in the <span class="in">`imdb_messy`</span> dataset.</span>
+<span id="cb40-167"><a href="#cb40-167" aria-label="157"></a></span>
+<span id="cb40-168"><a href="#cb40-168" aria-label="158"></a><span class="ss">-   </span>What's goofy about this / what do we need to fix?</span>
+<span id="cb40-169"><a href="#cb40-169" aria-label="159"></a><span class="ss">-   </span>More specifically, what different categories does the <span class="in">`color`</span> variable take, and how many movies fall into each of these categories?</span>
+<span id="cb40-170"><a href="#cb40-170" aria-label="160"></a></span>
+<span id="cb40-173"><a href="#cb40-173" aria-label="161"></a><span class="in">```{r}</span></span>
+<span id="cb40-174"><a href="#cb40-174" aria-label="162"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-175"><a href="#cb40-175" aria-label="163"></a>  <span class="fu">count</span>(color)</span>
+<span id="cb40-176"><a href="#cb40-176" aria-label="164"></a><span class="in">```</span></span>
+<span id="cb40-177"><a href="#cb40-177" aria-label="165"></a></span>
+<span id="cb40-178"><a href="#cb40-178" aria-label="166"></a>**Answer:** There are really only 2 categories (color vs black and white), but they're spelled 5 different ways: "Color" (4755), "COLOR" (30), "color" (30), "Black and White" (199), "B&amp;W" (10), plus 19 NAs. We need to combine them into just 2 categories.</span>
+<span id="cb40-179"><a href="#cb40-179" aria-label="167"></a></span>
+<span id="cb40-180"><a href="#cb40-180" aria-label="168"></a></span>
+<span id="cb40-181"><a href="#cb40-181" aria-label="169"></a></span>
+<span id="cb40-182"><a href="#cb40-182" aria-label="170"></a><span class="fu">### ✏️ Explain Code-Based Cleaning</span></span>
+<span id="cb40-183"><a href="#cb40-183" aria-label="171"></a></span>
+<span id="cb40-184"><a href="#cb40-184" aria-label="172"></a>When working with categorical variables like <span class="in">`color`</span>, the categories must be "clean", i.e. consistent and in the correct format. Let's make that happen.</span>
+<span id="cb40-185"><a href="#cb40-185" aria-label="173"></a></span>
+<span id="cb40-186"><a href="#cb40-186" aria-label="174"></a>We *could* open the .csv file in, say, Excel or Google sheets, clean up the <span class="in">`color`</span> variable, save a clean copy, and then reimport that into RStudio. BUT that would be the wrong thing to do. Why is it important to use R code, which we then save inside this qmd, to clean our data?</span>
+<span id="cb40-187"><a href="#cb40-187" aria-label="175"></a></span>
+<span id="cb40-188"><a href="#cb40-188" aria-label="176"></a>**Answer:** Reproducibility. If we clean with code, anyone (including future me) can see exactly what was changed and rerun it on the original data. If we clean by hand in Excel, there's no record of what we did, it's easy to make mistakes we can't track, and we'd have to redo it all by hand if the data gets updated.</span>
+<span id="cb40-189"><a href="#cb40-189" aria-label="177"></a></span>
+<span id="cb40-190"><a href="#cb40-190" aria-label="178"></a><span class="fu">### ✏️ Recode with Factors</span></span>
+<span id="cb40-191"><a href="#cb40-191" aria-label="179"></a></span>
+<span id="cb40-192"><a href="#cb40-192" aria-label="180"></a>Let's use R code to change the <span class="in">`color`</span> variable so that it appropriately combines the various categories into only 2: <span class="in">`Color`</span> and <span class="in">`Black_White`</span>. We've learned a couple sets of string-related tools that could be handy here. First, starting with the <span class="in">`imdb_messy`</span> data, change the <span class="in">`color`</span> variable using one of the functions we learned in the **Factors** lesson.</span>
+<span id="cb40-193"><a href="#cb40-193" aria-label="181"></a></span>
+<span id="cb40-194"><a href="#cb40-194" aria-label="182"></a><span class="in">`fct_relevel()`</span>, <span class="in">`fct_recode()`</span>, <span class="in">`fct_reorder()`</span></span>
+<span id="cb40-195"><a href="#cb40-195" aria-label="183"></a></span>
+<span id="cb40-196"><a href="#cb40-196" aria-label="184"></a>Store your results in <span class="in">`imdb_temp`</span> (don't overwrite <span class="in">`imdb_messy`</span>). To check your work, print out a <span class="in">`count()`</span> table of the <span class="in">`color`</span> variable in <span class="in">`imdb_temp`</span>.</span>
+<span id="cb40-197"><a href="#cb40-197" aria-label="185"></a></span>
+<span id="cb40-200"><a href="#cb40-200" aria-label="186"></a><span class="in">```{r}</span></span>
+<span id="cb40-201"><a href="#cb40-201" aria-label="187"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-202"><a href="#cb40-202" aria-label="188"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
+<span id="cb40-203"><a href="#cb40-203" aria-label="189"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
+<span id="cb40-204"><a href="#cb40-204" aria-label="190"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
+<span id="cb40-205"><a href="#cb40-205" aria-label="191"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>,</span>
+<span id="cb40-206"><a href="#cb40-206" aria-label="192"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>))</span>
+<span id="cb40-207"><a href="#cb40-207" aria-label="193"></a></span>
+<span id="cb40-208"><a href="#cb40-208" aria-label="194"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb40-209"><a href="#cb40-209" aria-label="195"></a>  <span class="fu">count</span>(color)</span>
+<span id="cb40-210"><a href="#cb40-210" aria-label="196"></a><span class="in">```</span></span>
+<span id="cb40-211"><a href="#cb40-211" aria-label="197"></a></span>
+<span id="cb40-212"><a href="#cb40-212" aria-label="198"></a>Now there are 4815 Color, 209 Black_White, and 19 NA.</span>
+<span id="cb40-213"><a href="#cb40-213" aria-label="199"></a></span>
+<span id="cb40-214"><a href="#cb40-214" aria-label="200"></a><span class="fu">### ✏️ Recode with Strings</span></span>
+<span id="cb40-215"><a href="#cb40-215" aria-label="201"></a></span>
+<span id="cb40-216"><a href="#cb40-216" aria-label="202"></a>Repeat ✏️ Recode with Factors using one of our string functions from the **Strings** lesson:</span>
+<span id="cb40-217"><a href="#cb40-217" aria-label="203"></a></span>
+<span id="cb40-218"><a href="#cb40-218" aria-label="204"></a><span class="in">`str_replace()`</span>, <span class="in">`str_replace_all()`</span>, <span class="in">`str_to_lower()`</span>, <span class="in">`str_sub()`</span>, <span class="in">`str_length()`</span>, <span class="in">`str_detect()`</span></span>
+<span id="cb40-219"><a href="#cb40-219" aria-label="205"></a></span>
+<span id="cb40-222"><a href="#cb40-222" aria-label="206"></a><span class="in">```{r}</span></span>
+<span id="cb40-223"><a href="#cb40-223" aria-label="207"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-224"><a href="#cb40-224" aria-label="208"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_to_lower</span>(color)) <span class="sc">|&gt;</span></span>
+<span id="cb40-225"><a href="#cb40-225" aria-label="209"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"black and white"</span>, <span class="st">"Black_White"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb40-226"><a href="#cb40-226" aria-label="210"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"b&amp;w"</span>, <span class="st">"Black_White"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb40-227"><a href="#cb40-227" aria-label="211"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">str_replace</span>(color, <span class="st">"color"</span>, <span class="st">"Color"</span>))</span>
+<span id="cb40-228"><a href="#cb40-228" aria-label="212"></a></span>
+<span id="cb40-229"><a href="#cb40-229" aria-label="213"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb40-230"><a href="#cb40-230" aria-label="214"></a>  <span class="fu">count</span>(color)</span>
+<span id="cb40-231"><a href="#cb40-231" aria-label="215"></a><span class="in">```</span></span>
+<span id="cb40-232"><a href="#cb40-232" aria-label="216"></a></span>
+<span id="cb40-233"><a href="#cb40-233" aria-label="217"></a></span>
+<span id="cb40-234"><a href="#cb40-234" aria-label="218"></a><span class="fu">## Missing Data</span></span>
+<span id="cb40-235"><a href="#cb40-235" aria-label="219"></a></span>
+<span id="cb40-236"><a href="#cb40-236" aria-label="220"></a><span class="fu">### ✏️ Count Missing Values</span></span>
+<span id="cb40-237"><a href="#cb40-237" aria-label="221"></a></span>
+<span id="cb40-238"><a href="#cb40-238" aria-label="222"></a>Throughout these exercises, you've probably noticed that there's a bunch of missing data. This is encoded as <span class="in">`NA`</span> (not available) in R. There are a few questions to address about missing data:</span>
+<span id="cb40-239"><a href="#cb40-239" aria-label="223"></a></span>
+<span id="cb40-240"><a href="#cb40-240" aria-label="224"></a><span class="ss">-   </span>*How many* values are missing data? What's the volume of the missingness?</span>
+<span id="cb40-241"><a href="#cb40-241" aria-label="225"></a><span class="ss">-   </span>*Why* are some values missing?</span>
+<span id="cb40-242"><a href="#cb40-242" aria-label="226"></a><span class="ss">-   </span>*What* should we do about the missing values?</span>
+<span id="cb40-243"><a href="#cb40-243" aria-label="227"></a></span>
+<span id="cb40-244"><a href="#cb40-244" aria-label="228"></a>Let's consider the first 2 questions in this exercise.</span>
+<span id="cb40-245"><a href="#cb40-245" aria-label="229"></a></span>
+<span id="cb40-246"><a href="#cb40-246" aria-label="230"></a>As a first step, let's simply understand the *volume* of NAs. Specifically:</span>
+<span id="cb40-247"><a href="#cb40-247" aria-label="231"></a></span>
+<span id="cb40-250"><a href="#cb40-250" aria-label="232"></a><span class="in">```{r}</span></span>
+<span id="cb40-251"><a href="#cb40-251" aria-label="233"></a><span class="co"># Count the total number of rows in imdb_messy</span></span>
+<span id="cb40-252"><a href="#cb40-252" aria-label="234"></a><span class="fu">nrow</span>(imdb_messy)</span>
+<span id="cb40-253"><a href="#cb40-253" aria-label="235"></a></span>
+<span id="cb40-254"><a href="#cb40-254" aria-label="236"></a><span class="co"># Then count the number of NAs in each column</span></span>
+<span id="cb40-255"><a href="#cb40-255" aria-label="237"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(imdb_messy))</span>
+<span id="cb40-256"><a href="#cb40-256" aria-label="238"></a></span>
+<span id="cb40-257"><a href="#cb40-257" aria-label="239"></a><span class="co"># Then count the number of NAs in a specific column</span></span>
+<span id="cb40-258"><a href="#cb40-258" aria-label="240"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-259"><a href="#cb40-259" aria-label="241"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span>
+<span id="cb40-260"><a href="#cb40-260" aria-label="242"></a><span class="in">```</span></span>
+<span id="cb40-261"><a href="#cb40-261" aria-label="243"></a></span>
+<span id="cb40-262"><a href="#cb40-262" aria-label="244"></a>5043 movies total. <span class="in">`gross`</span> (884 NAs) and <span class="in">`budget`</span> (492) have the most missing, then <span class="in">`aspect_ratio`</span> (329) and <span class="in">`content_rating`</span> (303). <span class="in">`actor_1_facebook_likes`</span> has 7 NAs.</span>
+<span id="cb40-263"><a href="#cb40-263" aria-label="245"></a></span>
+<span id="cb40-264"><a href="#cb40-264" aria-label="246"></a><span class="fu">### ✏️ Explain Missingness</span></span>
+<span id="cb40-265"><a href="#cb40-265" aria-label="247"></a></span>
+<span id="cb40-266"><a href="#cb40-266" aria-label="248"></a>As a second step, let's think about *why* some values are missing. Study the individual observations with NAs carefully. Why do you think they are missing? Are certain films more likely to have more NAs than others?</span>
+<span id="cb40-267"><a href="#cb40-267" aria-label="249"></a></span>
+<span id="cb40-268"><a href="#cb40-268" aria-label="250"></a>**Answer:** The missing values aren't random. Older, foreign, smaller/independent films, and documentaries tend to have more NAs -- for example they might not have had a big US release (so no <span class="in">`gross`</span>), never reported a <span class="in">`budget`</span>, or never got an official <span class="in">`content_rating`</span>. Movies with no actors (documentaries) are missing the actor columns. Very old movies are more likely to be missing Facebook likes info.</span>
+<span id="cb40-269"><a href="#cb40-269" aria-label="251"></a></span>
+<span id="cb40-270"><a href="#cb40-270" aria-label="252"></a><span class="fu">### ✏️ Find Missing Likes</span></span>
+<span id="cb40-271"><a href="#cb40-271" aria-label="253"></a></span>
+<span id="cb40-272"><a href="#cb40-272" aria-label="254"></a>Consider a more specific example. Obtain a dataset of movies that are missing data on <span class="in">`actor_1_facebook_likes`</span>. Then explain why you think there are NAs. HINT: <span class="in">`is.na(___)`</span></span>
+<span id="cb40-273"><a href="#cb40-273" aria-label="255"></a></span>
+<span id="cb40-276"><a href="#cb40-276" aria-label="256"></a><span class="in">```{r}</span></span>
+<span id="cb40-277"><a href="#cb40-277" aria-label="257"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-278"><a href="#cb40-278" aria-label="258"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)) <span class="sc">|&gt;</span></span>
+<span id="cb40-279"><a href="#cb40-279" aria-label="259"></a>  <span class="fu">select</span>(movie_title, actor_1_name, genres)</span>
+<span id="cb40-280"><a href="#cb40-280" aria-label="260"></a><span class="in">```</span></span>
+<span id="cb40-281"><a href="#cb40-281" aria-label="261"></a></span>
+<span id="cb40-282"><a href="#cb40-282" aria-label="262"></a>**Answer:** All 7 are documentaries (e.g. *Pink Ribbons, Inc.*, *Counting*), and they're also missing <span class="in">`actor_1_name`</span>. They don't have actors, so there's nobody to have Facebook likes.</span>
+<span id="cb40-283"><a href="#cb40-283" aria-label="263"></a></span>
+<span id="cb40-284"><a href="#cb40-284" aria-label="264"></a></span>
+<span id="cb40-285"><a href="#cb40-285" aria-label="265"></a></span>
+<span id="cb40-286"><a href="#cb40-286" aria-label="266"></a><span class="fu">### ✏️ Average Duration</span></span>
+<span id="cb40-287"><a href="#cb40-287" aria-label="267"></a></span>
+<span id="cb40-288"><a href="#cb40-288" aria-label="268"></a>Next, let's think about what to *do* about the missing values. There is no perfect or universal approach here. Rather, we must think carefully about...</span>
+<span id="cb40-289"><a href="#cb40-289" aria-label="269"></a></span>
+<span id="cb40-290"><a href="#cb40-290" aria-label="270"></a><span class="ss">-   </span>Why the values are missing?</span>
+<span id="cb40-291"><a href="#cb40-291" aria-label="271"></a><span class="ss">-   </span>What we want to do with our data?</span>
+<span id="cb40-292"><a href="#cb40-292" aria-label="272"></a><span class="ss">-   </span>What is the impact of removing or replacing missing data on our work / conclusions?</span>
+<span id="cb40-293"><a href="#cb40-293" aria-label="273"></a></span>
+<span id="cb40-294"><a href="#cb40-294" aria-label="274"></a>Calculate the average duration of a film. THINK: How can we deal with the NA's?</span>
+<span id="cb40-295"><a href="#cb40-295" aria-label="275"></a></span>
+<span id="cb40-298"><a href="#cb40-298" aria-label="276"></a><span class="in">```{r}</span></span>
+<span id="cb40-299"><a href="#cb40-299" aria-label="277"></a>imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-300"><a href="#cb40-300" aria-label="278"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(duration, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb40-301"><a href="#cb40-301" aria-label="279"></a><span class="in">```</span></span>
+<span id="cb40-302"><a href="#cb40-302" aria-label="280"></a></span>
+<span id="cb40-303"><a href="#cb40-303" aria-label="281"></a>The average duration is about 107 minutes.</span>
+<span id="cb40-304"><a href="#cb40-304" aria-label="282"></a></span>
+<span id="cb40-305"><a href="#cb40-305" aria-label="283"></a>Follow-up:</span>
+<span id="cb40-306"><a href="#cb40-306" aria-label="284"></a></span>
+<span id="cb40-307"><a href="#cb40-307" aria-label="285"></a>How are the NAs dealt with here? Did we have to create and save a new dataset in order to do this analysis?</span>
+<span id="cb40-308"><a href="#cb40-308" aria-label="286"></a></span>
+<span id="cb40-309"><a href="#cb40-309" aria-label="287"></a>**Answer:** <span class="in">`na.rm = TRUE`</span> just ignores the 15 movies with no duration when calculating the mean. We didn't have to make or save a new dataset.</span>
+<span id="cb40-310"><a href="#cb40-310" aria-label="288"></a></span>
+<span id="cb40-311"><a href="#cb40-311" aria-label="289"></a><span class="fu">### ✏️ Try `drop_na()`</span></span>
+<span id="cb40-312"><a href="#cb40-312" aria-label="290"></a></span>
+<span id="cb40-313"><a href="#cb40-313" aria-label="291"></a>Try out the <span class="in">`drop_na()`</span> function:</span>
+<span id="cb40-314"><a href="#cb40-314" aria-label="292"></a></span>
+<span id="cb40-317"><a href="#cb40-317" aria-label="293"></a><span class="in">```{r}</span></span>
+<span id="cb40-318"><a href="#cb40-318" aria-label="294"></a>imdb_temp <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(imdb_messy)</span>
+<span id="cb40-319"><a href="#cb40-319" aria-label="295"></a><span class="fu">nrow</span>(imdb_temp)</span>
+<span id="cb40-320"><a href="#cb40-320" aria-label="296"></a><span class="in">```</span></span>
+<span id="cb40-321"><a href="#cb40-321" aria-label="297"></a></span>
+<span id="cb40-322"><a href="#cb40-322" aria-label="298"></a>Follow-up questions:</span>
+<span id="cb40-323"><a href="#cb40-323" aria-label="299"></a></span>
+<span id="cb40-324"><a href="#cb40-324" aria-label="300"></a><span class="ss">-   </span>What did <span class="in">`drop_na()`</span> do? How many data points are left?</span>
+<span id="cb40-325"><a href="#cb40-325" aria-label="301"></a><span class="ss">    -   </span>It removed every movie that had an NA in *any* column. Only 3755 of the 5043 movies are left (we lost about a quarter of the data).</span>
+<span id="cb40-326"><a href="#cb40-326" aria-label="302"></a><span class="ss">-   </span>In what situations might this function be a good idea?</span>
+<span id="cb40-327"><a href="#cb40-327" aria-label="303"></a><span class="ss">    -   </span>When we really need complete info on every variable, or when only a tiny number of rows have NAs.</span>
+<span id="cb40-328"><a href="#cb40-328" aria-label="304"></a><span class="ss">-   </span>In what situations might this function be a bad idea?</span>
+<span id="cb40-329"><a href="#cb40-329" aria-label="305"></a><span class="ss">    -   </span>Most of the time -- like here, where we'd throw away over 1,000 movies even if they have all the info we actually need. It could also bias our results, since the dropped movies are mostly older/foreign/indie films.</span>
+<span id="cb40-330"><a href="#cb40-330" aria-label="306"></a></span>
+<span id="cb40-331"><a href="#cb40-331" aria-label="307"></a><span class="fu">### ✏️ Keep Complete Cases</span></span>
+<span id="cb40-332"><a href="#cb40-332" aria-label="308"></a></span>
+<span id="cb40-333"><a href="#cb40-333" aria-label="309"></a><span class="in">`drop_na()`</span> removes data points that have *any* NA values, even if we don't care about the variable(s) for which data is missing. This can result in losing a lot of data points that *do* have data on the variables we actually care about! For example, suppose we only want to explore the relationship between film <span class="in">`duration`</span> and whether it's in <span class="in">`color`</span>. Check out a plot:</span>
+<span id="cb40-334"><a href="#cb40-334" aria-label="310"></a></span>
+<span id="cb40-337"><a href="#cb40-337" aria-label="311"></a><span class="in">```{r}</span></span>
+<span id="cb40-338"><a href="#cb40-338" aria-label="312"></a><span class="fu">ggplot</span>(imdb_messy, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb40-339"><a href="#cb40-339" aria-label="313"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb40-340"><a href="#cb40-340" aria-label="314"></a><span class="in">```</span></span>
+<span id="cb40-341"><a href="#cb40-341" aria-label="315"></a></span>
+<span id="cb40-342"><a href="#cb40-342" aria-label="316"></a>Follow-up:</span>
+<span id="cb40-343"><a href="#cb40-343" aria-label="317"></a></span>
+<span id="cb40-344"><a href="#cb40-344" aria-label="318"></a><span class="ss">-   </span>Create a new dataset with *only* and *all* movies that have complete info on <span class="in">`duration`</span> and <span class="in">`color`</span>. HINT: You could use <span class="in">`!is.na(___)`</span> or <span class="in">`drop_na()`</span> (differently than above)</span>
+<span id="cb40-345"><a href="#cb40-345" aria-label="319"></a><span class="ss">-   </span>Use this new dataset to create a new and improved plot.</span>
+<span id="cb40-346"><a href="#cb40-346" aria-label="320"></a><span class="ss">-   </span>How many movies remain in your new dataset? Hence why this is better than using the dataset from ✏️ Try <span class="in">`drop_na()`</span>?</span>
+<span id="cb40-347"><a href="#cb40-347" aria-label="321"></a></span>
+<span id="cb40-350"><a href="#cb40-350" aria-label="322"></a><span class="in">```{r}</span></span>
+<span id="cb40-351"><a href="#cb40-351" aria-label="323"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-352"><a href="#cb40-352" aria-label="324"></a>  <span class="fu">drop_na</span>(duration, color) <span class="sc">|&gt;</span></span>
+<span id="cb40-353"><a href="#cb40-353" aria-label="325"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="fu">fct_recode</span>(color,</span>
+<span id="cb40-354"><a href="#cb40-354" aria-label="326"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"COLOR"</span>,</span>
+<span id="cb40-355"><a href="#cb40-355" aria-label="327"></a>                            <span class="st">"Color"</span> <span class="ot">=</span> <span class="st">"color"</span>,</span>
+<span id="cb40-356"><a href="#cb40-356" aria-label="328"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"Black and White"</span>,</span>
+<span id="cb40-357"><a href="#cb40-357" aria-label="329"></a>                            <span class="st">"Black_White"</span> <span class="ot">=</span> <span class="st">"B&amp;W"</span>))</span>
+<span id="cb40-358"><a href="#cb40-358" aria-label="330"></a></span>
+<span id="cb40-359"><a href="#cb40-359" aria-label="331"></a><span class="fu">nrow</span>(imdb_temp)</span>
+<span id="cb40-360"><a href="#cb40-360" aria-label="332"></a></span>
+<span id="cb40-361"><a href="#cb40-361" aria-label="333"></a><span class="fu">ggplot</span>(imdb_temp, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">fill =</span> color)) <span class="sc">+</span></span>
+<span id="cb40-362"><a href="#cb40-362" aria-label="334"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb40-363"><a href="#cb40-363" aria-label="335"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Duration (minutes)"</span>, <span class="at">fill =</span> <span class="st">"Color"</span>)</span>
+<span id="cb40-364"><a href="#cb40-364" aria-label="336"></a><span class="in">```</span></span>
+<span id="cb40-365"><a href="#cb40-365" aria-label="337"></a></span>
+<span id="cb40-366"><a href="#cb40-366" aria-label="338"></a>**Answer:** 5010 movies remain, compared to 3755 with plain <span class="in">`drop_na()`</span>. We only dropped movies missing the 2 variables we actually use, so we keep way more data. (I also cleaned up the color categories so there are only 2 groups in the plot.) Black and white movies tend to be a little longer and more spread out than color movies.</span>
+<span id="cb40-367"><a href="#cb40-367" aria-label="339"></a></span>
+<span id="cb40-368"><a href="#cb40-368" aria-label="340"></a><span class="fu">### ✏️ Replace NAs</span></span>
+<span id="cb40-369"><a href="#cb40-369" aria-label="341"></a></span>
+<span id="cb40-370"><a href="#cb40-370" aria-label="342"></a>In some cases, missing data is more *non*-data than *unknown* data. For example, the films with NAs for `actor_1_facebook_likes` actually have *0* Facebook likes--they don't even have actors! In these cases, we can *replace* the NAs with a 0. Use the <span class="in">`replace_na()`</span> function to create a new dataset (<span class="in">`imdb_temp`</span>) that replaces the NAs in <span class="in">`actor_1_facebook_likes`</span> with 0. You'll have to check out the help file for this function.</span>
+<span id="cb40-371"><a href="#cb40-371" aria-label="343"></a></span>
+<span id="cb40-374"><a href="#cb40-374" aria-label="344"></a><span class="in">```{r}</span></span>
+<span id="cb40-375"><a href="#cb40-375" aria-label="345"></a>imdb_temp <span class="ot">&lt;-</span> imdb_messy <span class="sc">|&gt;</span></span>
+<span id="cb40-376"><a href="#cb40-376" aria-label="346"></a>  <span class="fu">mutate</span>(<span class="at">actor_1_facebook_likes =</span> <span class="fu">replace_na</span>(actor_1_facebook_likes, <span class="dv">0</span>))</span>
+<span id="cb40-377"><a href="#cb40-377" aria-label="347"></a></span>
+<span id="cb40-378"><a href="#cb40-378" aria-label="348"></a>imdb_temp <span class="sc">|&gt;</span></span>
+<span id="cb40-379"><a href="#cb40-379" aria-label="349"></a>  <span class="fu">summarize</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(actor_1_facebook_likes)))</span>
+<span id="cb40-380"><a href="#cb40-380" aria-label="350"></a><span class="in">```</span></span>
+<span id="cb40-381"><a href="#cb40-381" aria-label="351"></a></span>
+<span id="cb40-382"><a href="#cb40-382" aria-label="352"></a></span>
+<span id="cb40-383"><a href="#cb40-383" aria-label="353"></a><span class="fu">## Project Data</span></span>
+<span id="cb40-384"><a href="#cb40-384" aria-label="354"></a></span>
+<span id="cb40-385"><a href="#cb40-385" aria-label="355"></a><span class="fu">### ✏️ Explore New Data for Projects</span></span>
+<span id="cb40-386"><a href="#cb40-386" aria-label="356"></a></span>
+<span id="cb40-387"><a href="#cb40-387" aria-label="357"></a>Let's practice the above ideas while also planting some seeds for the course project. Each group will pick and analyze their own dataset. The people you're sitting with today aren't necessarily your project groups! BUT do some brainstorming together:</span>
+<span id="cb40-388"><a href="#cb40-388" aria-label="358"></a></span>
+<span id="cb40-389"><a href="#cb40-389" aria-label="359"></a><span class="ss">-   </span>Share with each other: What are some personal hobbies or passions or things you've been thinking about or things you'd like to learn more about? Don't think too hard about this! Just share what's at the top of mind today.</span>
+<span id="cb40-390"><a href="#cb40-390" aria-label="360"></a></span>
+<span id="cb40-391"><a href="#cb40-391" aria-label="361"></a><span class="ss">-   </span>Each individual: Find a dataset online that's related to one of the topics you shared in the above prompt.</span>
+<span id="cb40-392"><a href="#cb40-392" aria-label="362"></a><span class="ss">-   </span>Discuss what data you found with your group!</span>
+<span id="cb40-393"><a href="#cb40-393" aria-label="363"></a><span class="ss">-   </span>Load the data into RStudio, perform some basic checks, and perform some preliminary cleaning, as necessary.</span>
+<span id="cb40-394"><a href="#cb40-394" aria-label="364"></a></span>
+<span id="cb40-395"><a href="#cb40-395" aria-label="365"></a>*(Add your own dataset here -- this one is personal to you/your group.)*</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
