@@ -155,10 +155,3 @@ A cumulative line chart shows how quickly the gap adds up as more jurisdictions 
 
 The dataset was released on **2026-12-08** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-08).
 
-The data comprise 2025 shelter lifesaving rankings for the 50 states and the District of Columbia. The analysis excludes four upper-bound gap entries, but includes zero-gap jurisdictions. The 90% threshold is the source definition of no-kill.
-
-The original source is [Shelter Lifesaving by State, 2025 (Wagopedia / Best Friends Animal Society)](https://doi.org/10.5281/zenodo.24297214), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
-
-*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

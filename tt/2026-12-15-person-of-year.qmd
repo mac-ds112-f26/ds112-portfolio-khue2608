@@ -126,10 +126,4 @@ The 100% stacked horizontal bar chart compares the composition of selection cate
 
 The dataset was released on **2026-12-15** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-15).
 
-The source table records each individual or collective named by Time from 1927 through 2026 and includes a supplied category column called gender. I preserve its three available category values, explaining that the third is a type of selection rather than a gender identity. Each distinct year–name–category entry is counted once.
 
-The original source is [Time Person of the Year (Wikipedia compilation, accessed by the dataset curator on December 10, 2026)](https://en.wikipedia.org/wiki/Time_Person_of_the_Year).
-
-The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
-
-*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

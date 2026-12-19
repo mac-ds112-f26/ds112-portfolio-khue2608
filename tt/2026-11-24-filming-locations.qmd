@@ -128,10 +128,3 @@ The horizontal dot plot makes the ranking and magnitude easy to compare on a com
 
 The dataset was released on **2026-11-24** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-24).
 
-The release contains production IDs, filming-place IDs, and their connections derived from Wikidata's filming-location property P915. I joined the three tables, restricted release years to 1990–2019, excluded unknown filming countries, and removed duplicate production–country pairs. The data identify places where productions were filmed but do not identify the exact scene shot at each place.
-
-Original sources include [Movie Scene Map](https://moviescenemap.com/) and [Movie Scene Map open data](https://moviescenemap.com/data).
-
-The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
-
-*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

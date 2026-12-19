@@ -128,10 +128,3 @@ Both variables are quantitative, so a scatterplot displays the joint distributio
 
 The dataset was released on **2026-10-20** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-20).
 
-The starting salary is the pooled median earnings of bachelor's degree graduates one year after graduation. AI exposure percentile ranks this major's occupational exposure relative to other majors in the dataset. Each major is one observation and is weighted equally in the reported correlation, regardless of number of graduates or institutions.
-
-Original sources include [US Department of Education College Scorecard](https://collegescorecard.ed.gov/) and [Felten, Raj & Seamans on occupational exposure to language models](https://arxiv.org/abs/2303.01157).
-
-The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
-
-*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

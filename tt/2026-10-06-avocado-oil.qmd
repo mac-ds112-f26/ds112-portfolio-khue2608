@@ -135,11 +135,3 @@ I chose grouped bars because the question requires comparison of two oil types w
 ## Data and reproducibility
 
 The dataset was released on **2026-10-06** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06).
-
-The processed-food data are based on chemical testing of chips, mayonnaise, and salad dressings. The source defines authenticity using fatty-acid and sterol profiles relative to the declared oil. Only records with an available authenticity classification are included.
-
-Original research and context include [Authenticity of avocado and olive oils used as ingredients in commercially processed foods](https://linkinghub.elsevier.com/retrieve/pii/S2772502226007274). [UC Davis research summary](https://www.ucdavis.edu/food/news/avocado-oil-chip-youre-eating-may-not-be-made-pure-avocado-oil).
-
-The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
-
-*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*
