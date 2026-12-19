@@ -1,0 +1,145 @@
+---
+title: "Can we trust the oil on the label?"
+author: "Khue Le"
+date: "2026-12-19"
+format:
+  html:
+    code-fold: true
+    code-tools: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## The story
+
+When a grocery product advertises avocado or olive oil, shoppers reasonably expect the oil inside to match the label. Researchers at UC Davis tested the chemical composition of processed foods to see whether their oil was consistent with what the packaging declared. I wanted to know whether the percentage of inconsistent samples differed between declared avocado oil and olive oil, and whether that difference appeared across chips, mayonnaise, and salad dressing.
+
+## Prepare the data
+
+```{r}
+#| label: prepare-avocado-oil
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(forcats)
+library(tibble)
+library(scales)
+
+# Each row represents one tested lot, not one brand or one consumer.
+foods <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-06/avocado_oil_processed_foods.csv",
+  col_types = cols(authentic = col_character()),
+  show_col_types = FALSE
+)
+
+# Standardize the logical column, accounting for TRUE/FALSE capitalization.
+oil_summary <- foods |>
+  mutate(
+    authentic = tolower(as.character(authentic)),
+    oil = recode(oil_type, avocado = "Avocado oil", olive = "Olive oil"),
+    category = recode(category, chips = "Chips",
+                      mayonnaise = "Mayonnaise", salad_dressing = "Salad dressing")
+  ) |>
+  filter(oil %in% c("Avocado oil", "Olive oil"),
+         authentic %in% c("true", "false"),
+         !is.na(category)) |>
+  group_by(category, oil) |>
+  summarize(
+    tested = n(),
+    inconsistent = sum(authentic == "false"),
+    share = inconsistent / tested,
+    .groups = "drop"
+  ) |>
+  mutate(
+    category = factor(category,
+                      levels = c("Chips", "Mayonnaise", "Salad dressing")),
+    oil = factor(oil, levels = c("Avocado oil", "Olive oil")),
+    label = paste0(percent(share, accuracy = 1), "\n",
+                   inconsistent, "/", tested)
+  )
+
+stopifnot(sum(oil_summary$tested) == 74)
+```
+
+## Visualization
+
+```{r}
+#| label: fig-avocado-oil
+#| fig-width: 9.8
+#| fig-height: 5.8
+#| out-width: "100%"
+#| fig-alt: "Grouped bar chart comparing inconsistent test results. Avocado oil lots: chips 26 of 28 (93%), mayonnaise 10 of 14 (71%), salad dressing 12 of 12 (100%). Olive oil lots: chips 1 of 10 (10%), mayonnaise 0 of 4 (0%), salad dressing 0 of 6 (0%)."
+
+# A consistent, accessible theme for the portfolio.
+story_theme <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 19,
+                              color = "#172B3A", margin = margin(b = 7)),
+    plot.subtitle = element_text(size = 12, color = "#344653",
+                                 lineheight = 1.15, margin = margin(b = 16)),
+    plot.caption = element_text(size = 10, color = "#42515D",
+                               hjust = 0, lineheight = 1.15,
+                               margin = margin(t = 15)),
+    plot.title.position = "plot",
+    plot.caption.position = "plot",
+    plot.margin = margin(16, 20, 16, 16),
+    axis.title = element_text(face = "bold", size = 12, color = "#172B3A"),
+    axis.text = element_text(color = "#243744", size = 11),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E3E8EB", linewidth = 0.4),
+    legend.title = element_text(face = "bold", color = "#172B3A"),
+    legend.text = element_text(color = "#243744", size = 11),
+    legend.position = "top",
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+
+# Okabe–Ito colors distinguish the two declared oil types.
+dodge <- position_dodge(width = 0.76)
+
+ggplot(oil_summary, aes(x = category, y = share, fill = oil)) +
+  geom_col(position = dodge, width = 0.65) +
+  geom_text(aes(label = label), position = dodge, vjust = -0.24,
+            size = 3.6, lineheight = 0.95, color = "#172B3A") +
+  scale_fill_manual(values = c("Avocado oil" = "#D55E00",
+                               "Olive oil" = "#0072B2")) +
+  scale_y_continuous(
+    labels = label_percent(accuracy = 1),
+    breaks = seq(0, 1, 0.25),
+    expand = expansion(mult = c(0, 0.13))
+  ) +
+  labs(
+    title = "Avocado-oil foods failed authenticity checks more often",
+    subtitle = "Percentage of tested lots inconsistent with their declared oil,\nby food category (labels show inconsistent lots / tested lots)",
+    x = "Processed food category",
+    y = "Inconsistent lots (%)",
+    fill = "Declared oil",
+    caption = "Khue Le | December 19, 2026\nData: UC Davis study, via TidyTuesday (October 6, 2026)."
+  ) +
+  story_theme +
+  theme(panel.grid.major.x = element_blank())
+```
+
+## What the visualization tells us
+
+The contrast is substantial across all three categories. Among avocado-oil lots, **26 of 28 chips (93%)**, **10 of 14 mayonnaise samples (71%)**, and **all 12 salad dressings (100%)** tested inconsistent with the declared oil. Olive-oil lots showed just one inconsistent result out of 20 across the three categories.
+
+The size of the difference makes oil-label authenticity an important question for consumers. However, the chart describes the 74 tested lots, and two lots can come from the same product. The sample is small and uneven across categories, so these percentages should not be treated as population-wide estimates. A result classified as inconsistent also does not independently establish deliberate fraud.
+
+## Visualization design
+
+I chose grouped bars because the question requires comparison of two oil types within the same food categories. The bars begin at zero, all categories use the same percentage scale, and the data labels include both the numerator and denominator to show sample sizes. Vermilion and blue are from the color-vision-friendly Okabe–Ito palette. The labels, consistent bar order, and descriptive legend reinforce the color distinction. The chart includes readable axis labels, a source caption, and alt text.
+
+## Data and reproducibility
+
+The dataset was released on **2026-10-06** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06).
+
+The processed-food data are based on chemical testing of chips, mayonnaise, and salad dressings. The source defines authenticity using fatty-acid and sterol profiles relative to the declared oil. Only records with an available authenticity classification are included.
+
+Original research and context include [Authenticity of avocado and olive oils used as ingredients in commercially processed foods](https://linkinghub.elsevier.com/retrieve/pii/S2772502226007274). [UC Davis research summary](https://www.ucdavis.edu/food/news/avocado-oil-chip-youre-eating-may-not-be-made-pure-avocado-oil).
+
+The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
+
+*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

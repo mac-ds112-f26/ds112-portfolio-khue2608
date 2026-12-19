@@ -1,0 +1,135 @@
+---
+title: "Who gets named Person of the Year?"
+author: "Khue Le"
+date: "2026-12-19"
+format:
+  html:
+    code-fold: true
+    code-tools: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## The story
+
+Recognition in a major media publication can reflect what its editors choose to portray as influential. Time magazine has selected a Person of the Year since 1927, including individuals, groups, ideas, and objects. I wanted to explore how the mix of selection categories changed over the century, using four equal 25-year periods. This is especially interesting because a title that sounds like an individual award can also recognize a collective or an idea.
+
+## Prepare the data
+
+```{r}
+#| label: prepare-person-of-year
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(forcats)
+library(tibble)
+library(scales)
+
+honorees <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-12-15/clean_table.csv",
+  show_col_types = FALSE
+)
+
+# Use equally long 25-year intervals. Count each named entry, including co-honorees.
+period_summary <- honorees |>
+  filter(between(year, 1927, 2026), !is.na(gender)) |>
+  distinct(year, name, gender) |>
+  mutate(
+    period = cut(year, breaks = c(1926, 1951, 1976, 2001, 2026),
+                 labels = c("1927–1951", "1952–1976",
+                            "1977–2001", "2002–2026")),
+    category = factor(gender, levels = c("Man", "Woman", "Group, idea or object"),
+                      labels = c("Man", "Woman", "Group, idea or object"))
+  ) |>
+  filter(!is.na(category)) |>
+  count(period, category, name = "entries") |>
+  group_by(period) |>
+  mutate(total = sum(entries), share = entries / total) |>
+  ungroup() |>
+  mutate(period = fct_rev(period))
+```
+
+## Visualization
+
+```{r}
+#| label: fig-person-of-year
+#| fig-width: 10.7
+#| fig-height: 5.7
+#| out-width: "100%"
+#| fig-alt: "Four proportional stacked horizontal bars with counts. 1927–1951: 23 men, 2 women, 1 group/idea/object, 26 entries. 1952–1976: 19 men, 1 woman, 6 group/idea/object, 26 entries. 1977–2001: 23 men, 1 woman, 3 group/idea/object, 27 entries. 2002–2026: 13 men, 4 women, 10 group/idea/object, 27 entries. Men are the largest category in every period, while the group, idea or object share is highest in the last."
+
+# A consistent, accessible theme for the portfolio.
+story_theme <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 19,
+                              color = "#172B3A", margin = margin(b = 7)),
+    plot.subtitle = element_text(size = 12, color = "#344653",
+                                 lineheight = 1.15, margin = margin(b = 16)),
+    plot.caption = element_text(size = 10, color = "#42515D",
+                               hjust = 0, lineheight = 1.15,
+                               margin = margin(t = 15)),
+    plot.title.position = "plot",
+    plot.caption.position = "plot",
+    plot.margin = margin(16, 20, 16, 16),
+    axis.title = element_text(face = "bold", size = 12, color = "#172B3A"),
+    axis.text = element_text(color = "#243744", size = 11),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E3E8EB", linewidth = 0.4),
+    legend.title = element_text(face = "bold", color = "#172B3A"),
+    legend.text = element_text(color = "#243744", size = 11),
+    legend.position = "top",
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+
+# The darker color variants retain the Okabe–Ito hues and improve white-text contrast.
+ggplot(period_summary, aes(x = share, y = period, fill = category)) +
+  geom_col(width = 0.66, color = "white", linewidth = 0.6,
+           position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = entries),
+            position = position_stack(vjust = 0.5, reverse = TRUE),
+            color = "white", size = 4.1, fontface = "bold") +
+  scale_fill_manual(
+    values = c("Man" = "#0072B2", "Woman" = "#AD4500",
+               "Group, idea or object" = "#007A5E"),
+    breaks = c("Man", "Woman", "Group, idea or object")
+  ) +
+  scale_x_continuous(labels = label_percent(),
+                     breaks = seq(0, 1, 0.25),
+                     expand = expansion(mult = c(0, 0))) +
+  labs(
+    title = "Men were the most frequently named category in every era",
+    subtitle = "100 years of Time Person of the Year selections, grouped into four 25-year periods\nNumbers inside the bars show named entries (including co-honorees).",
+    x = "Share of named entries in each period",
+    y = "25-year period",
+    fill = "Selection category in source",
+    caption = "Khue Le | December 19, 2026\nData: Time Person of the Year, compiled from Wikipedia via TidyTuesday (December 15, 2026)."
+  ) +
+  story_theme +
+  theme(panel.grid.major.y = element_blank(),
+        legend.position = "top")
+```
+
+## What the visualization tells us
+
+The earliest 25-year period contains 23 entries categorized as men out of 26 (88.5%). In the most recent period, 13 of 27 entries (48.1%) fall into that category, while group, idea, or object entries rise to 10 of 27 (37.0%). Women appear in all four periods but remain the least frequent category in the last three.
+
+The comparison suggests a changing mix of editorial recognition, particularly the larger share of collective or non-individual selections in recent years. It describes Time's published selections and the categories provided by the dataset. It cannot establish why the editors chose particular honorees, nor does the source's limited categorization fully represent the identities or gender composition of groups. Some years have multiple named entries, which is why the number of observations in a period can exceed 25.
+
+## Visualization design
+
+The 100% stacked horizontal bar chart compares the composition of selection categories over four equal-length periods. Each bar uses the same 0–100% scale, and category segments remain in the same order. Counts inside the segments reveal the denominators when summed, while the legend gives the category names. I selected darker, color-vision-friendly blue, orange, and green hues with white labels for legibility. Segment position, counts, the legend, and descriptive alt text provide additional ways to interpret the chart.
+
+## Data and reproducibility
+
+The dataset was released on **2026-12-15** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-15).
+
+The source table records each individual or collective named by Time from 1927 through 2026 and includes a supplied category column called gender. I preserve its three available category values, explaining that the third is a type of selection rather than a gender identity. Each distinct year–name–category entry is counted once.
+
+The original source is [Time Person of the Year (Wikipedia compilation, accessed by the dataset curator on December 10, 2026)](https://en.wikipedia.org/wiki/Time_Person_of_the_Year).
+
+The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
+
+*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

@@ -1,0 +1,137 @@
+---
+title: "Where was the world on screen?"
+author: "Khue Le"
+date: "2026-12-19"
+format:
+  html:
+    code-fold: true
+    code-tools: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## The story
+
+Films and television series often rely on real places to create memorable stories. Geography provides a way to examine how recorded filming activity is distributed around the world. I focused on productions released from 1990 through 2019, a complete 30-year period, and compared the countries associated with the largest numbers of distinct productions in the Movie Scene Map and Wikidata records.
+
+## Prepare the data
+
+```{r}
+#| label: prepare-filming-locations
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(forcats)
+library(tibble)
+library(scales)
+
+# Join the locations and productions through their many-to-many link table.
+locations <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-11-24/locations.csv",
+  show_col_types = FALSE
+)
+production_locations <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-11-24/production_locations.csv",
+  show_col_types = FALSE
+)
+productions <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-11-24/productions.csv",
+  show_col_types = FALSE
+)
+
+# Count each film or series once per country, even if it used several places there.
+country_counts <- production_locations |>
+  inner_join(select(locations, location_id, country), by = "location_id") |>
+  inner_join(select(productions, production_id, year), by = "production_id") |>
+  filter(between(year, 1990, 2019), !is.na(country), country != "") |>
+  distinct(country, production_id) |>
+  count(country, sort = TRUE, name = "titles")
+
+top_countries <- country_counts |>
+  slice_max(titles, n = 10, with_ties = FALSE) |>
+  mutate(
+    country = fct_reorder(country, titles),
+    highlight = country == "United States"
+  )
+```
+
+## Visualization
+
+```{r}
+#| label: fig-filming-locations
+#| fig-width: 10.2
+#| fig-height: 6.9
+#| out-width: "100%"
+#| fig-alt: "Ranked horizontal dot plot for the 10 leading country designations. United States 2,618; Canada 969; France 646; United Kingdom 568; Spain 343; Germany 230; Italy 180; India 161; Hong Kong 156; Russia 140. Counts refer to distinct productions with recorded filming links, 1990–2019."
+
+# A consistent, accessible theme for the portfolio.
+story_theme <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 19,
+                              color = "#172B3A", margin = margin(b = 7)),
+    plot.subtitle = element_text(size = 12, color = "#344653",
+                                 lineheight = 1.15, margin = margin(b = 16)),
+    plot.caption = element_text(size = 10, color = "#42515D",
+                               hjust = 0, lineheight = 1.15,
+                               margin = margin(t = 15)),
+    plot.title.position = "plot",
+    plot.caption.position = "plot",
+    plot.margin = margin(16, 20, 16, 16),
+    axis.title = element_text(face = "bold", size = 12, color = "#172B3A"),
+    axis.text = element_text(color = "#243744", size = 11),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E3E8EB", linewidth = 0.4),
+    legend.title = element_text(face = "bold", color = "#172B3A"),
+    legend.text = element_text(color = "#243744", size = 11),
+    legend.position = "top",
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+
+ggplot(top_countries, aes(x = titles, y = country)) +
+  geom_segment(aes(x = 0, xend = titles, yend = country),
+               color = "#D6DFE5", linewidth = 0.8) +
+  geom_point(aes(color = highlight), size = 4.1) +
+  geom_text(aes(label = comma(titles)), hjust = 0, nudge_x = 37,
+            color = "#172B3A", size = 3.8) +
+  scale_color_manual(values = c("FALSE" = "#697D8B", "TRUE" = "#0072B2"),
+                     guide = "none") +
+  scale_x_continuous(
+    labels = label_comma(),
+    breaks = seq(0, 3000, 500),
+    expand = expansion(mult = c(0.01, 0.18))
+  ) +
+  labs(
+    title = "The United States leads recorded filming locations",
+    subtitle = "Top 10 countries by distinct films and TV series released 1990–2019\nEach production is counted once per country where it was recorded as filmed.",
+    x = "Distinct productions recorded",
+    y = "Filming country (source designation)",
+    caption = "Khue Le | December 19, 2026\nData: Movie Scene Map / Wikidata P915, via TidyTuesday (November 24, 2026)."
+  ) +
+  story_theme +
+  theme(panel.grid.major.y = element_blank())
+```
+
+## What the visualization tells us
+
+The United States leads the dataset with **2,618 distinct productions**, more than twice Canada's 969. France and the United Kingdom follow with 646 and 568 respectively. These four places have considerably more linked productions than most others in the ranking.
+
+The comparison suggests that recorded filming locations are highly concentrated in a few countries. It does not establish the complete global distribution of filming because Wikidata coverage may be better for some countries, languages, and productions than others. Also, a production filmed across multiple countries contributes to each of those countries, so the counts should not be interpreted as mutually exclusive shares of the world's productions.
+
+## Visualization design
+
+The horizontal dot plot makes the ranking and magnitude easy to compare on a common, zero-based axis. Long country names remain horizontal and every count is directly labeled. The point color highlights the leading country, while rank, position, and text communicate the same information without color. The pale connecting lines help readers trace each dot back to the common baseline. I use the country designations retained by the original dataset.
+
+## Data and reproducibility
+
+The dataset was released on **2026-11-24** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-24).
+
+The release contains production IDs, filming-place IDs, and their connections derived from Wikidata's filming-location property P915. I joined the three tables, restricted release years to 1990–2019, excluded unknown filming countries, and removed duplicate production–country pairs. The data identify places where productions were filmed but do not identify the exact scene shot at each place.
+
+Original sources include [Movie Scene Map](https://moviescenemap.com/) and [Movie Scene Map open data](https://moviescenemap.com/data).
+
+The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
+
+*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

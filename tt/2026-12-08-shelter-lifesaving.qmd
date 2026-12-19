@@ -1,0 +1,164 @@
+---
+title: "Where is the shelter lifesaving gap concentrated?"
+author: "Khue Le"
+date: "2026-12-19"
+format:
+  html:
+    code-fold: true
+    code-tools: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## The story
+
+Animal shelters around the United States face different challenges in reaching a 90% lifesaving rate. Best Friends Animal Society describes a state's no-kill gap as the additional dogs and cats that shelters would need to save for every shelter in that state to reach that benchmark. I wanted to understand how concentrated this numeric gap is among states, which could help readers see the scale of the remaining challenge.
+
+## Prepare the data
+
+```{r}
+#| label: prepare-shelter-lifesaving
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(forcats)
+library(tibble)
+library(scales)
+
+shelters <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-12-08/shelter_lifesaving.csv",
+  col_types = cols(gap_is_upper_bound = col_character()),
+  show_col_types = FALSE
+)
+
+# Four jurisdictions have only a reported upper bound (<50), not an exact count.
+# Exclude those from the denominator instead of interpreting 50 as an exact gap.
+known_gaps <- shelters |>
+  mutate(upper_bound = tolower(as.character(gap_is_upper_bound))) |>
+  filter(!is.na(gap), upper_bound == "false") |>
+  arrange(desc(gap), state)
+
+total_known <- sum(known_gaps$gap)
+ranked_gaps <- known_gaps |>
+  mutate(
+    jurisdictions = row_number(),
+    cumulative_share = cumsum(gap) / total_known
+  )
+
+# Add the origin to show the cumulative gap from zero jurisdictions.
+curve_data <- bind_rows(
+  tibble(jurisdictions = 0, cumulative_share = 0),
+  select(ranked_gaps, jurisdictions, cumulative_share)
+)
+
+# Find the number of largest-gap jurisdictions needed to account for half.
+half_point <- ranked_gaps |>
+  filter(cumulative_share >= 0.5) |>
+  slice_head(n = 1)
+three_point <- ranked_gaps |> filter(jurisdictions == 3)
+```
+
+## Visualization
+
+```{r}
+#| label: fig-shelter-lifesaving
+#| fig-width: 10.7
+#| fig-height: 6.1
+#| out-width: "100%"
+#| fig-alt: "The cumulative curve begins at zero and rises quickly. Texas, California and North Carolina together represent 43.1% of the known gap. Adding Alabama and Florida brings the cumulative share to 53.5%, crossing the dashed 50% line. The top ten represent 70.1%. Forty-seven jurisdictions with numerical gap values account for a reported total of 395,000 animals; four upper-bound values under 50 are excluded."
+
+# A consistent, accessible theme for the portfolio.
+story_theme <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 19,
+                              color = "#172B3A", margin = margin(b = 7)),
+    plot.subtitle = element_text(size = 12, color = "#344653",
+                                 lineheight = 1.15, margin = margin(b = 16)),
+    plot.caption = element_text(size = 10, color = "#42515D",
+                               hjust = 0, lineheight = 1.15,
+                               margin = margin(t = 15)),
+    plot.title.position = "plot",
+    plot.caption.position = "plot",
+    plot.margin = margin(16, 20, 16, 16),
+    axis.title = element_text(face = "bold", size = 12, color = "#172B3A"),
+    axis.text = element_text(color = "#243744", size = 11),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E3E8EB", linewidth = 0.4),
+    legend.title = element_text(face = "bold", color = "#172B3A"),
+    legend.text = element_text(color = "#243744", size = 11),
+    legend.position = "top",
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+
+ggplot(curve_data, aes(x = jurisdictions, y = cumulative_share)) +
+  geom_area(fill = "#0072B2", alpha = 0.11) +
+  geom_hline(yintercept = 0.5, linetype = "dashed",
+             color = "#64748B", linewidth = 0.7) +
+  geom_line(linewidth = 1.2, color = "#0072B2") +
+  geom_segment(data = half_point,
+               aes(x = jurisdictions, xend = jurisdictions,
+                   y = 0, yend = cumulative_share),
+               color = "#D55E00", linetype = "dotted", linewidth = 0.9,
+               inherit.aes = FALSE) +
+  geom_segment(data = half_point,
+               aes(xend = jurisdictions + 1.4, yend = cumulative_share - 0.10),
+               color = "#64748B", linewidth = 0.45) +
+  geom_segment(data = three_point,
+               aes(xend = jurisdictions + 1.4, yend = cumulative_share - 0.16),
+               color = "#64748B", linewidth = 0.45) +
+  geom_point(data = half_point, shape = 21, size = 4.4,
+             fill = "#D55E00", color = "#172B3A") +
+  geom_label(data = half_point,
+             aes(label = paste0(jurisdictions, " states = ",
+                                percent(cumulative_share, accuracy = 0.1))),
+             hjust = 0, nudge_x = 1.4, nudge_y = -0.10,
+             fill = "white", color = "#172B3A", size = 3.8) +
+  geom_point(data = three_point, shape = 21, size = 3.4,
+             fill = "#0072B2", color = "#172B3A") +
+  geom_label(data = three_point,
+             aes(label = paste0("Top 3 = ", percent(cumulative_share, accuracy = 0.1))),
+             hjust = 0, nudge_x = 1.4, nudge_y = -0.16,
+             fill = "white", color = "#172B3A", size = 3.5) +
+  scale_x_continuous(breaks = c(0, 5, 10, 20, 30, 40, nrow(ranked_gaps)),
+                     limits = c(0, nrow(ranked_gaps)),
+                     expand = expansion(mult = c(0, 0.02))) +
+  scale_y_continuous(labels = label_percent(),
+                     breaks = seq(0, 1, 0.25),
+                     limits = c(0, 1),
+                     expand = expansion(mult = c(0, 0.05))) +
+  labs(
+    title = "Five states account for more than half the known lifesaving gap",
+    subtitle = paste0("2025 | States and DC ranked by largest gap first\n",
+                      "Cumulative share of ", comma(total_known),
+                      " animals across jurisdictions with numeric gaps (4 bounds excluded)."),
+    x = "Number of jurisdictions included, largest gap first",
+    y = "Cumulative share of known no-kill gap",
+    caption = "Khue Le | December 19, 2026\nData: Best Friends Animal Society releases, compiled by Wagopedia, via TidyTuesday (December 8, 2026)."
+  ) +
+  story_theme
+```
+
+## What the visualization tells us
+
+The first three states in the ranking, Texas (78,800), California (54,400), and North Carolina (36,900), account for **43.1%** of the numerical gap used in the calculation. Adding Alabama and Florida brings the cumulative share to **53.5%**, so just five states represent more than half of the known reported total. The ten highest-gap states account for about 70.1%.
+
+This concentration illustrates why progress in a small number of states can have a significant effect on the country's total numeric gap. It does not mean that those states have the lowest shelter save rates. Larger shelter systems may have larger gaps simply because they serve more animals. Four states have upper-bound gaps of fewer than 50 animals, so I excluded those rather than treating their reported bound as an exact count. The denominator is the sum of the remaining published numeric gaps, which may themselves be rounded.
+
+## Visualization design
+
+A cumulative line chart shows how quickly the gap adds up as more jurisdictions are included. The x-axis starts at zero and the y-axis covers the full 0–100% range. A dashed 50% line and direct annotations answer the story's key question. The blue line and orange highlighted point use an accessible palette, while the point outline, labels, and reference line convey the meaning independently of color. A lightly shaded area emphasizes the cumulative measure without hiding the grid.
+
+## Data and reproducibility
+
+The dataset was released on **2026-12-08** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-08).
+
+The data comprise 2025 shelter lifesaving rankings for the 50 states and the District of Columbia. The analysis excludes four upper-bound gap entries, but includes zero-gap jurisdictions. The 90% threshold is the source definition of no-kill.
+
+The original source is [Shelter Lifesaving by State, 2025 (Wagopedia / Best Friends Animal Society)](https://doi.org/10.5281/zenodo.24297214), distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
+
+*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*

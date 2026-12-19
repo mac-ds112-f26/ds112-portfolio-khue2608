@@ -1,0 +1,137 @@
+---
+title: "Does AI exposure come with higher starting pay?"
+author: "Khue Le"
+date: "2026-12-19"
+format:
+  html:
+    code-fold: true
+    code-tools: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## The story
+
+College students hear a lot about how artificial intelligence may reshape future careers. As a student interested in geography and data science, I wanted to explore whether college majors associated with more AI-exposed occupations tend to have higher starting salaries. The dataset combines US College Scorecard earnings with an occupational AI exposure measure. Its exposure percentile describes relative overlap between AI capabilities and occupational tasks, which is different from a forecast of unemployment or job replacement.
+
+## Prepare the data
+
+```{r}
+#| label: prepare-ai-exposure-majors
+library(ggplot2)
+library(dplyr)
+library(readr)
+library(forcats)
+library(tibble)
+library(scales)
+
+majors <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-20/ai_salary_majors.csv",
+  show_col_types = FALSE
+)
+
+# Keep majors with both measures available. Each point represents one major.
+major_plot <- majors |>
+  filter(!is.na(ai_exposure_percentile), !is.na(median_starting_salary))
+
+# Highlight three fields related to geography and quantitative computing.
+focus <- major_plot |>
+  filter(field_of_study %in% c("Geography and Cartography",
+                               "Computer Science", "Statistics")) |>
+  mutate(short_name = recode(field_of_study,
+                             "Geography and Cartography" = "Geography & cartography"))
+
+salary_median <- median(major_plot$median_starting_salary)
+association <- cor(major_plot$ai_exposure_percentile,
+                   major_plot$median_starting_salary)
+
+stopifnot(nrow(focus) == 3)
+```
+
+## Visualization
+
+```{r}
+#| label: fig-ai-exposure-majors
+#| fig-width: 10.5
+#| fig-height: 6.2
+#| out-width: "100%"
+#| fig-alt: "Scatterplot of 285 majors. Points span the exposure and salary ranges with nearly zero linear correlation (Pearson r about -0.03). Geography and cartography is at percentile 36.3 and $38,726; computer science is at 70.6 and $70,906; statistics is at 99.3 and $60,216. The dashed median salary is $41,189."
+
+# A consistent, accessible theme for the portfolio.
+story_theme <- theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 19,
+                              color = "#172B3A", margin = margin(b = 7)),
+    plot.subtitle = element_text(size = 12, color = "#344653",
+                                 lineheight = 1.15, margin = margin(b = 16)),
+    plot.caption = element_text(size = 10, color = "#42515D",
+                               hjust = 0, lineheight = 1.15,
+                               margin = margin(t = 15)),
+    plot.title.position = "plot",
+    plot.caption.position = "plot",
+    plot.margin = margin(16, 20, 16, 16),
+    axis.title = element_text(face = "bold", size = 12, color = "#172B3A"),
+    axis.text = element_text(color = "#243744", size = 11),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E3E8EB", linewidth = 0.4),
+    legend.title = element_text(face = "bold", color = "#172B3A"),
+    legend.text = element_text(color = "#243744", size = 11),
+    legend.position = "top",
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
+  )
+
+ggplot(major_plot,
+       aes(x = ai_exposure_percentile, y = median_starting_salary)) +
+  geom_hline(yintercept = salary_median, linetype = "dashed",
+             color = "#64748B", linewidth = 0.7) +
+  geom_point(color = "#75828B", size = 2, alpha = 0.90) +
+  geom_point(data = focus, shape = 21, fill = "#0072B2",
+             color = "#172B3A", size = 4, stroke = 0.7) +
+  geom_label(data = focus, aes(label = short_name),
+             nudge_y = 5500, hjust = 1, size = 3.5,
+             fill = "white", color = "#172B3A",
+             show.legend = FALSE) +
+  scale_x_continuous(breaks = seq(0, 100, 20),
+                     limits = c(0, 100),
+                     expand = expansion(mult = c(0.04, 0.04))) +
+  scale_y_continuous(labels = label_dollar(),
+                     breaks = seq(0, 120000, 20000),
+                     expand = expansion(mult = c(0.04, 0.1))) +
+  labs(
+    title = "AI exposure and starting pay show little linear association",
+    subtitle = paste0(nrow(major_plot),
+                      " US college majors | One year after graduation\n",
+                      "Dashed line = median starting salary across majors (",
+                      dollar(salary_median), "); Pearson r = ",
+                      sprintf("%.2f", association)),
+    x = "AI occupational exposure percentile (higher = more exposed)",
+    y = "Median starting salary (USD)",
+    caption = "Khue Le | December 19, 2026\nData: US College Scorecard and occupational AI exposure scores via TidyTuesday (October 20, 2026)."
+  ) +
+  story_theme
+```
+
+## What the visualization tells us
+
+Across the 285 majors, the Pearson correlation between AI exposure percentile and starting salary is approximately **−0.03**, indicating almost no linear association in these data. There are both relatively high- and low-paying majors across the exposure range. The median starting salary across majors is $41,189.
+
+The highlighted examples illustrate that different kinds of quantitative work occupy different positions. Geography and Cartography appears at the 36.3rd exposure percentile with a median starting salary of $38,726. Computer Science appears at the 70.6th percentile with $70,906, and Statistics at the 99.3rd percentile with $60,216. These are national field-level summaries. They do not predict an individual student's earnings, establish a causal relationship, or measure the actual probability that a job will disappear.
+
+## Visualization design
+
+Both variables are quantitative, so a scatterplot displays the joint distribution and variation under the same axes. Muted gray gives context to the full dataset while the larger blue, dark-bordered points and direct text labels identify the three fields of interest without requiring color perception. The dashed median line provides a relevant pay benchmark. The axes explicitly name the percentile and dollar units. No trend line is necessary to the message because the association statistic is stated and the plot shows the scatter directly.
+
+## Data and reproducibility
+
+The dataset was released on **2026-10-20** through [TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-20).
+
+The starting salary is the pooled median earnings of bachelor's degree graduates one year after graduation. AI exposure percentile ranks this major's occupational exposure relative to other majors in the dataset. Each major is one observation and is weighted equally in the reported correlation, regardless of number of graduates or institutions.
+
+Original sources include [US Department of Education College Scorecard](https://collegescorecard.ed.gov/) and [Felten, Raj & Seamans on occupational exposure to language models](https://arxiv.org/abs/2303.01157).
+
+The R code reads the original CSV file(s) from GitHub. It uses ggplot2, dplyr, readr, forcats, and tibble from the tidyverse, plus scales. Internet access is needed when rendering.
+
+*AI assistance disclosure: ChatGPT assisted with selecting the story, drafting the R code and text, and designing the visualization.*
