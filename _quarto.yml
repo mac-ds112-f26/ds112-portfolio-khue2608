@@ -36,8 +36,7 @@ book:
 
     - part: "TidyTuesday"
       chapters:
-        - tt/2025-07-08.qmd
-        - tt/2025-07-15.qmd
+
 
         - text: "Avocado Oil Authenticity"
           href: tt/2026-10-06-avocado-oil.qmd
